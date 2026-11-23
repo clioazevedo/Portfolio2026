@@ -1,0 +1,90 @@
+/* ------------------------------------------------------------------
+   SITE CONTENT — every text and image path shown on the site.
+
+   You normally don't edit this file by hand: open editor.html, edit,
+   click Save, and the edits are written back here (see tools/).
+
+   Images are file paths such as 'assets/project-01/cover.jpg'.
+   Empty string = a colour placeholder is shown instead.
+------------------------------------------------------------------- */
+window.SITE = {
+  "profile": {
+    "tagline": "Designer & Art Director based in São Paulo",
+    "linkedin": "#",
+    "instagram": "#",
+    "email": "hello@clioazevedo.com"
+  },
+  "projects": [
+    {
+      "slug": "project-01", "title": "Project One", "cat": "Art Direction", "year": "2026",
+      "colors": ["#D7261E", "#1A0B09"], "client": "Client Name", "role": "Art Direction",
+      "deliverables": "Campaign, Key Visual, Social",
+      "desc": "Placeholder text. A short paragraph about the brief, the idea and the result of this project, in two or three sentences.",
+      "cover": "", "images": []
+    },
+    {
+      "slug": "project-02", "title": "Project Two", "cat": "Branding", "year": "2026",
+      "colors": ["#E8B923", "#2A2108"], "client": "Client Name", "role": "Brand Identity",
+      "deliverables": "Logo, Identity System, Guidelines",
+      "desc": "Placeholder text. A short paragraph about the brief, the idea and the result of this project, in two or three sentences.",
+      "cover": "", "images": []
+    },
+    {
+      "slug": "project-03", "title": "Project Three", "cat": "Art Direction", "year": "2025",
+      "colors": ["#2B4EFF", "#070B22"], "client": "Client Name", "role": "Art Direction",
+      "deliverables": "Editorial, Photography Direction",
+      "desc": "Placeholder text. A short paragraph about the brief, the idea and the result of this project, in two or three sentences.",
+      "cover": "", "images": []
+    },
+    {
+      "slug": "project-04", "title": "Project Four", "cat": "Art Direction", "year": "2025",
+      "colors": ["#E7DCC8", "#2B261D"], "client": "Client Name", "role": "Art Direction",
+      "deliverables": "Campaign, Print, Out of Home",
+      "desc": "Placeholder text. A short paragraph about the brief, the idea and the result of this project, in two or three sentences.",
+      "cover": "", "images": []
+    },
+    {
+      "slug": "project-05", "title": "Project Five", "cat": "Branding", "year": "2025",
+      "colors": ["#1F6B4F", "#07150F"], "client": "Client Name", "role": "Brand Identity",
+      "deliverables": "Naming, Logo, Packaging",
+      "desc": "Placeholder text. A short paragraph about the brief, the idea and the result of this project, in two or three sentences.",
+      "cover": "", "images": []
+    },
+    {
+      "slug": "project-06", "title": "Project Six", "cat": "Art Direction", "year": "2024",
+      "colors": ["#F2A6B8", "#2A1217"], "client": "Client Name", "role": "Art Direction",
+      "deliverables": "Social, Motion Direction",
+      "desc": "Placeholder text. A short paragraph about the brief, the idea and the result of this project, in two or three sentences.",
+      "cover": "", "images": []
+    },
+    {
+      "slug": "project-07", "title": "Project Seven", "cat": "Branding", "year": "2024",
+      "colors": ["#E8622C", "#220D05"], "client": "Client Name", "role": "Brand Identity",
+      "deliverables": "Logo, Stationery, Digital",
+      "desc": "Placeholder text. A short paragraph about the brief, the idea and the result of this project, in two or three sentences.",
+      "cover": "", "images": []
+    },
+    {
+      "slug": "project-08", "title": "Project Eight", "cat": "Art Direction", "year": "2023",
+      "colors": ["#8C8C86", "#141413"], "client": "Client Name", "role": "Art Direction",
+      "deliverables": "Editorial, Print",
+      "desc": "Placeholder text. A short paragraph about the brief, the idea and the result of this project, in two or three sentences.",
+      "cover": "", "images": []
+    }
+  ],
+  "about": {
+    "portrait": "",
+    "lead": "Clio Azevedo is a designer and art director based in São Paulo, working across campaigns, editorial and brand identity.",
+    "body": "Placeholder text. Use this space for two or three sentences about your approach, how you work with clients and teams, and what you care about in a project.",
+    "services": ["Art Direction", "Brand Identity", "Campaigns", "Editorial Design"],
+    "clients": ["Client One", "Client Two", "Client Three", "Client Four"],
+    "recognition": [
+      { "name": "Award or feature name", "year": "2025" },
+      { "name": "Award or feature name", "year": "2024" }
+    ]
+  },
+  "contact": {
+    "availability": "Open to select projects (placeholder)",
+    "location": "São Paulo, Brazil"
+  }
+};
