@@ -65,6 +65,7 @@
     if (edit && edit === editing) return;            // clicking inside the text being edited
     const sel = e.target.closest('[data-sel]');
     E.select(sel ? sel.dataset.sel : null);
+    if (E.selectRole) E.selectRole(window.TYPE ? window.TYPE.roleOf(e.target) : null);   // which text style was clicked
     if (edit) startEdit(edit, e); else stopEdit();
   }, true);
 

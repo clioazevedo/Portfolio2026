@@ -22,6 +22,19 @@ if (!site || typeof site !== 'object') fail('not an object');
 for (const k of ['profile', 'projects', 'about', 'contact']) if (!(k in site)) fail(`missing "${k}"`);
 if (!Array.isArray(site.projects) || !site.projects.length) fail('"projects" must be a non-empty list');
 
+/* text styles (font + size per kind of text): keep only well-formed entries */
+const FONT_KEYS = ['display', 'sans', 'mono', 'sofia'];
+const type = {};
+for (const [key, v] of Object.entries(site.type && typeof site.type === 'object' ? site.type : {})) {
+  if (!/^[a-z-]+$/.test(key) || !v || typeof v !== 'object') continue;
+  const o = {};
+  if (FONT_KEYS.includes(v.font)) o.font = v.font;
+  const k = Number(v.k);
+  if (Number.isFinite(k) && k > 0 && k !== 1) o.k = Math.min(8, Math.max(0.2, Math.round(k * 10000) / 10000));
+  if (o.font || o.k) type[key] = o;
+}
+site.type = type;
+
 const MIME = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif', 'image/svg+xml': 'svg' };
 const written = [];
 
@@ -84,6 +97,6 @@ const header = `/* -------------------------------------------------------------
 `;
 fs.writeFileSync(path.join(ROOT, 'js/content.js'), `${header}window.SITE = ${JSON.stringify(site, null, 2)};\n`);
 
-console.log(`content.js updated: ${site.projects.length} projects`);
+console.log(`content.js updated: ${site.projects.length} projects, ${Object.keys(site.type).length} text styles`);
 console.log(`images written: ${written.length}${written.length ? '\n  ' + written.join('\n  ') : ''}`);
 console.log(`images removed: ${removed.length}${removed.length ? '\n  ' + removed.join('\n  ') : ''}`);

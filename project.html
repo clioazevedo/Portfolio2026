@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400&family=Instrument+Sans:wght@400;500&family=Sofia+Sans+Condensed:wght@300;400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  <script>document.documentElement.classList.add('js')</script>
+  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body data-page="project">
   <div class="layout">
@@ -17,6 +17,7 @@
     <main class="main" id="main"></main>
   </div>
   <script src="js/content.js"></script>
+  <script src="js/type.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

@@ -29,13 +29,14 @@
   };
   const links = () => ({ linkedin: url(S.profile.linkedin), instagram: url(S.profile.instagram), email: S.profile.email });
 
+  /* light / dark: set on <html data-theme>, remembered in this browser */
+  const theme = () => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
+
   /* home controls state (kept across re-renders) */
   const homeState = { view: 'grid', cat: 'All', open: false };
-  let clockTimer;
 
   /* ---------- Sidebar (column 1) ---------- */
   function renderSidebar() {
-    const L = links();
     const cats = ['All', ...new Set(P.map((p) => p.cat))];
     if (!cats.includes(homeState.cat)) homeState.cat = 'All';
     const count = (c) => (c === 'All' ? P.length : P.filter((p) => p.cat === c).length);
@@ -57,23 +58,25 @@
       </div>` : '';
 
     $('#side').innerHTML = `
-      <a class="brand" href="index.html" aria-label="Clio Azevedo — home">Clio<br>Azevedo</a>
+      <a class="brand" href="index.html" aria-label="Clio Azevedo — home">Clio Azevedo</a>
       <p class="tagline"${ed('profile.tagline')}>${esc(S.profile.tagline)}</p>
       ${controls}
       <nav class="nav" aria-label="Main">
         ${nav.map(([k, label, href]) => `<a href="${href}"${k === current ? ' aria-current="page"' : ''}>${label}</a>`).join('')}
       </nav>
       <div class="meta mono">
-        <div class="social">
-          <a href="${esc(L.linkedin)}" rel="noopener" target="_blank">LinkedIn ↗</a>
-          <a href="${esc(L.instagram)}" rel="noopener" target="_blank">Instagram ↗</a>
+        <div class="seg" role="group" aria-label="Theme">
+          <button type="button" data-theme-set="dark" aria-pressed="${theme() === 'dark'}">dark</button>
+          <button type="button" data-theme-set="light" aria-pressed="${theme() === 'light'}">light</button>
         </div>
-        <div class="fine"><span>SP—BR</span><time id="clock"></time><span>© 2026</span></div>
+        <div class="fine"><span>sp—br</span><span>© 2026</span></div>
       </div>`;
 
-    const fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'America/Sao_Paulo' });
-    const tick = () => { const c = $('#clock'); if (c) c.textContent = fmt.format(new Date()); };
-    tick(); clearInterval(clockTimer); clockTimer = setInterval(tick, 30000);
+    $$('[data-theme-set]').forEach((b) => { b.onclick = () => {
+      document.documentElement.dataset.theme = b.dataset.themeSet;
+      try { localStorage.setItem('theme', b.dataset.themeSet); } catch (e) { /* private mode: it just won't be remembered */ }
+      $$('[data-theme-set]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    }; });
   }
 
   /* ---------- Variable layout ----------
@@ -92,11 +95,16 @@
   const sizeStyle = ({ span, ratio, anchor }) =>
     `grid-column:span ${span}${anchor ? `;aspect-ratio:${ratio}` : ''}`;
 
-  function layout(items, pattern = PATTERN) {
+  /* Home covers: one column is 3:4 and wider tiles keep that same height,
+     so rows of 1 and 2 columns are equally tall. A full-width cover is 16:9. */
+  const COVER_RATIO = { 1: '3/4', 2: '1.51', 3: '16/9' };
+
+  function layout(items, pattern = PATTERN, covers = false) {
     const out = [];
     let row = [], used = 0;
     items.forEach((it, i) => {
-      const [span, ratio] = pattern[i % pattern.length];
+      const [span, r] = pattern[i % pattern.length];
+      const ratio = covers ? COVER_RATIO[span] : r;
       const cell = { it, span, ratio, anchor: false };
       out.push(cell); row.push(cell); used += span;
       if (used >= 3) { markAnchor(row); row = []; used = 0; }
@@ -104,7 +112,7 @@
     if (row.length) { // close an incomplete last row
       const last = row[row.length - 1];
       last.span += 3 - used;
-      last.ratio = last.span === 3 ? '21/9' : '16/10';
+      last.ratio = covers ? COVER_RATIO[last.span] : (last.span === 3 ? '21/9' : '16/10');
       markAnchor(row);
     }
     return out;
@@ -145,7 +153,7 @@
 
     function renderWork() {
       const items = homeState.cat === 'All' ? P : P.filter((p) => p.cat === homeState.cat);
-      grid.innerHTML = layout(items).map(tileHTML).join('');
+      grid.innerHTML = layout(items, PATTERN, true).map(tileHTML).join('');
       list.innerHTML = items.map(rowHTML).join('');
       grid.hidden = homeState.view !== 'grid';
       list.hidden = homeState.view !== 'list';
@@ -267,6 +275,7 @@
     if (page === 'project') project();
     if (page === 'about') about();
     if (page === 'contact') contact();
+    if (window.TYPE) window.TYPE.apply(document, S.type);
   }
   render();
   if (EDIT) window.__render = render;

@@ -8,6 +8,7 @@
    Empty string = a colour placeholder is shown instead.
 ------------------------------------------------------------------- */
 window.SITE = {
+  "type": {},
   "profile": {
     "tagline": "Designer & Art Director based in São Paulo",
     "linkedin": "#",

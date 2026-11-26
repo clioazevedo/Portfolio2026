@@ -10,6 +10,8 @@
 
   const clone = (o) => JSON.parse(JSON.stringify(o));
   const state = clone(window.SITE);
+  if (!state.type || typeof state.type !== 'object') state.type = {};
+  const TYPE = window.TYPE;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -19,7 +21,7 @@
   const statusEl = $('#status'), picker = $('#picker');
 
   /* what the canvas is showing */
-  const view = { page: 'home', slug: null, sel: null, device: 'desktop', zoom: 'fit', z: 1, preview: false };
+  const view = { page: 'home', slug: null, sel: null, role: null, typeOpen: false, device: 'desktop', zoom: 'fit', z: 1, preview: false };
   const DEVICES = {
     desktop: { w: 1440, name: 'Desktop' },
     tablet: { w: 820, h: 1112, name: 'Tablet' },
@@ -127,15 +129,16 @@
     const extra = view.page === 'home' ? '<div class="preview" id="preview" aria-hidden="true"></div>' : '';
     return `<!doctype html><html lang="en" class="js"><head><meta charset="utf-8">
 <base href="${esc(document.baseURI)}"><meta name="viewport" content="width=device-width, initial-scale=1">
-<link href="${FONTS}" rel="stylesheet"><link rel="stylesheet" href="css/style.css"></head>
+<link href="${FONTS}" rel="stylesheet"><link rel="stylesheet" href="css/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}<\/script></head>
 <body data-page="${view.page}"><div class="layout"><aside class="side" id="side"></aside>${main}</div>${extra}
 <script>window.SITE = parent.EDITOR.state; window.__EDIT__ = parent.EDITOR;<\/script>
-<script src="js/main.js"><\/script><script src="js/edit-overlay.js"><\/script></body></html>`;
+<script src="js/type.js"><\/script><script src="js/main.js"><\/script><script src="js/edit-overlay.js"><\/script></body></html>`;
   }
 
   const frameWin = () => frame.contentWindow;
   function loadFrame() { frame.srcdoc = frameHTML(); }
-  frame.addEventListener('load', () => { setEditOff(view.preview); layoutFrame(); });
+  frame.addEventListener('load', () => { setEditOff(view.preview); layoutFrame(); refreshType(); });
 
   function setEditOff(on) {
     const d = frame.contentDocument;
@@ -187,7 +190,7 @@
 
   /* ---------- navigation ---------- */
   function go(page, slug = null, sel = null) {
-    view.page = page; view.slug = slug; view.sel = sel;
+    view.page = page; view.slug = slug; view.sel = sel; view.role = null;
     renderPanel(); renderInspector(); updateLabel(); loadFrame();
     insp.scrollTop = 0;
   }
@@ -272,6 +275,8 @@
     else if (a === 'del') deleteProject(i);
     else if (a === 'add') addProject();
     else if (a === 'clear') clearSlot(ds.spec);
+    else if (a === 'type-reset') typeReset(ds.role);
+    else if (a === 'type-reset-all') typeReset(null);
     else if (a === 'img-left' || a === 'img-right') {
       const j = a === 'img-left' ? k - 1 : k + 1, im = ps[i].images;
       if (j < 0 || j >= im.length) return;
@@ -460,6 +465,95 @@
     </section>
     ${profileSection()}`;
 
+  /* ---------- text styles: font + size per kind of text ---------- */
+  const typeRoles = () => ({
+    here: TYPE.ROLES.filter((r) => r.group !== 'side' && (!r.pages || r.pages.includes(view.page))),
+    side: TYPE.ROLES.filter((r) => r.group === 'side' && (!r.pages || r.pages.includes(view.page)))
+  });
+  /* the role's default size (px) in the frame at the current device width */
+  function defaultPx(r) {
+    const d = frame.contentDocument;
+    const el = d && d.body && d.querySelector(r.sel);
+    if (!el) return 0;
+    const px = parseFloat(d.defaultView.getComputedStyle(el).fontSize);
+    const k = (state.type[r.key] && state.type[r.key].k) || 1;
+    return px > 0 ? px / k : 0;
+  }
+  const isModified = (key) => !!state.type[key];
+  function typeRow(r) {
+    const st = state.type[r.key] || {};
+    const def = defaultPx(r);
+    const font = st.font || r.font;
+    return `
+      <div class="trow ${view.role === r.key ? 'on' : ''} ${isModified(r.key) ? 'mod' : ''}" data-role="${r.key}">
+        <span class="mono tl">${esc(r.label)}</span>
+        <select data-tfont="${r.key}" aria-label="${esc(r.label)} font">
+          ${Object.entries(TYPE.FONTS).map(([k, f]) => `<option value="${k}" ${k === font ? 'selected' : ''}>${esc(f.label)}${k === r.font ? ' (default)' : ''}</option>`).join('')}
+        </select>
+        <input type="number" data-tsize="${r.key}" data-def="${def}" min="6" max="400" step="1" aria-label="${esc(r.label)} size in px"
+          value="${def ? Math.round(def * (st.k || 1)) : ''}" ${def ? '' : 'disabled'}>
+        <span class="mono px">px</span>
+        <button type="button" class="icon-btn treset" data-action="type-reset" data-role="${r.key}" title="Back to default" aria-label="Reset ${esc(r.label)}">↺</button>
+      </div>`;
+  }
+  function typeSection() {
+    const { here, side } = typeRoles();
+    const n = Object.keys(state.type).length;
+    return `
+      <details class="sec" id="type-sec" ${view.typeOpen ? 'open' : ''}>
+        <summary class="mono">Text styles <span>${n ? `${n} changed` : 'font &amp; size'}</span></summary>
+        <p class="hint">Applies to every text of that kind on the site. Click a text on the canvas to find its style here.</p>
+        ${here.length ? `<p class="mono sub">This page</p>${here.map(typeRow).join('')}` : ''}
+        <p class="mono sub">Sidebar</p>${side.map(typeRow).join('')}
+        <button type="button" class="btn mini" data-action="type-reset-all" id="type-reset-all" ${n ? '' : 'hidden'}>Reset all text styles</button>
+      </details>`;
+  }
+  function refreshType() {
+    const w = $('#type-wrap');
+    if (w) w.innerHTML = typeSection();
+  }
+  function applyTypeToFrame() {
+    const d = frame.contentDocument;
+    if (d && d.head) TYPE.apply(d, state.type);
+  }
+  function selectRole(role) {
+    role = role || null;
+    if (view.role === role) return;
+    view.role = role;
+    $$('.trow', insp).forEach((r) => r.classList.toggle('on', r.dataset.role === role));
+    if (role) {
+      const d = $('#type-sec', insp);
+      if (d && !d.open) { d.open = true; view.typeOpen = true; }
+      const row = insp.querySelector(`.trow[data-role="${role}"]`);
+      if (row && row.scrollIntoView) row.scrollIntoView({ block: 'nearest' });
+    }
+  }
+  function typeInput(t) {
+    const key = t.dataset.tfont || t.dataset.tsize;
+    const r = TYPE.BY_KEY[key]; if (!r) return;
+    const e = state.type[key] || (state.type[key] = {});
+    if (t.dataset.tfont) {
+      if (t.value === r.font || !TYPE.FONTS[t.value]) delete e.font; else e.font = t.value;
+    } else {
+      const px = parseFloat(t.value), def = parseFloat(t.dataset.def);
+      if (!(px > 0) || !(def > 0)) { if (!e.font && !e.k) delete state.type[key]; return; }
+      const k = TYPE.clampK(Math.min(400, Math.max(6, px)) / def);
+      if (Math.abs(k - 1) < 0.005) delete e.k; else e.k = k;
+    }
+    if (!e.font && !e.k) delete state.type[key];
+    applyTypeToFrame();
+    const row = t.closest('.trow'); if (row) row.classList.toggle('mod', isModified(key));
+    const h = $('#type-sec summary span', insp);
+    const n = Object.keys(state.type).length;
+    if (h) h.textContent = n ? `${n} changed` : 'font & size';
+    const all = $('#type-reset-all', insp); if (all) all.hidden = !n;
+    markDirty();
+  }
+  function typeReset(key) {
+    if (key) delete state.type[key]; else state.type = {};
+    applyTypeToFrame(); refreshType(); markDirty();
+  }
+
   function renderInspector() {
     const y = insp.scrollTop;
     const i = curIndex();
@@ -468,12 +562,13 @@
     else if (view.page === 'project') html = i >= 0 ? projectInspector(i) : '<p class="insp-empty">Project not found.</p>';
     else if (view.page === 'about') html = aboutInspector();
     else html = contactInspector();
-    insp.innerHTML = html;
+    insp.innerHTML = `${html}<div id="type-wrap">${typeSection()}</div>`;
     insp.scrollTop = y;
   }
 
   insp.addEventListener('input', (e) => {
     const t = e.target;
+    if (t.dataset.tfont || t.dataset.tsize) { typeInput(t); return; }
     if (t.dataset.bind) {
       setAt(t.dataset.bind, t.value);
       const m = t.dataset.bind.match(/^projects\.(\d+)\.title$/);
@@ -495,6 +590,7 @@
     scheduleRefresh();
   });
 
+  insp.addEventListener('toggle', (e) => { if (e.target.id === 'type-sec') view.typeOpen = e.target.open; }, true);
   insp.addEventListener('click', (e) => {
     const pk = e.target.closest('[data-pick]');
     if (pk) { pick(pk.dataset.pick); return; }
@@ -526,6 +622,7 @@
     view.device = b.dataset.device; view.zoom = 'fit';
     $$('[data-device]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     layoutFrame();
+    setTimeout(refreshType, 200);   // sizes shown in px follow the device width
   }));
   $('#zin').addEventListener('click', () => { view.zoom = Math.min(2, Math.round((view.z + 0.1) * 10) / 10); layoutFrame(); });
   $('#zout').addEventListener('click', () => { view.zoom = Math.max(0.25, Math.round((view.z - 0.1) * 10) / 10); layoutFrame(); });
@@ -560,6 +657,7 @@
     });
     ['lead', 'body'].forEach((k) => { o.about[k] = t(o.about[k]); });
     ['services', 'clients'].forEach((k) => { o.about[k] = o.about[k].map(t).filter(Boolean); });
+    o.type = TYPE.clean(o.type);
     o.contact.availability = t(o.contact.availability);
     o.contact.location = t(o.contact.location);
     return o;
@@ -587,6 +685,7 @@
     state,
     current: view,
     select,
+    selectRole,
     setText,
     drop: handleDrop,
     pick,
