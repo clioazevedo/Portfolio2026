@@ -123,15 +123,14 @@
 
   /* ---------- the frame (real site, same origin) ---------- */
   function frameHTML() {
-    const main = view.page === 'home'
-      ? '<main class="main" id="main"><div class="view grid" id="grid"></div><div class="view list" id="list" hidden></div></main>'
-      : '<main class="main" id="main"></main>';
-    const extra = view.page === 'home' ? '<div class="preview" id="preview" aria-hidden="true"></div>' : '';
+    const body = view.page === 'home'
+      ? '<div class="layout home"><header class="top" id="top"></header><main class="main" id="main"><div class="masonry" id="grid"></div></main></div>'
+      : '<div class="layout"><aside class="side" id="side"></aside><main class="main" id="main"></main></div>';
     return `<!doctype html><html lang="en" class="js"><head><meta charset="utf-8">
 <base href="${esc(document.baseURI)}"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link href="${FONTS}" rel="stylesheet"><link rel="stylesheet" href="css/style.css">
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}<\/script></head>
-<body data-page="${view.page}"><div class="layout"><aside class="side" id="side"></aside>${main}</div>${extra}
+<body data-page="${view.page}">${body}
 <script>window.SITE = parent.EDITOR.state; window.__EDIT__ = parent.EDITOR;<\/script>
 <script src="js/type.js"><\/script><script src="js/main.js"><\/script><script src="js/edit-overlay.js"><\/script></body></html>`;
   }

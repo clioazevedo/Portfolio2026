@@ -13,14 +13,12 @@
   <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body data-page="home">
-  <div class="layout">
-    <aside class="side" id="side"></aside>
-    <main class="main fade" id="main">
-      <div class="view grid" id="grid" aria-label="Selected work"></div>
-      <div class="view list" id="list" hidden aria-label="Selected work, list"></div>
+  <div class="layout home">
+    <header class="top" id="top"></header>
+    <main class="main" id="main">
+      <div class="masonry" id="grid" aria-label="Selected work"></div>
     </main>
   </div>
-  <div class="preview" id="preview" aria-hidden="true"></div>
   <script src="js/content.js"></script>
   <script src="js/type.js"></script>
   <script src="js/main.js"></script>

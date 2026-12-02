@@ -9,9 +9,6 @@
   const doc = document;
 
   const css = `
-    html.js .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
-    .fade { animation: none !important; }
-    .tile, .row { opacity: 1 !important; }
     body:not(.edit-off) a { cursor: default; }
     body:not(.edit-off) [data-edit] { cursor: text; outline: 1px solid transparent; outline-offset: 3px; transition: outline-color .15s; }
     body:not(.edit-off) [data-edit]:hover { outline: 1px dashed #0D99FF; }

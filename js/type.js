@@ -19,13 +19,10 @@
   const ROLES = [
     { key: 'brand', label: 'Name', group: 'side', sel: '.brand', font: 'display' },
     { key: 'tagline', label: 'Tagline', group: 'side', sel: '.tagline', font: 'mono' },
-    { key: 'ctrl', label: 'Grid / List / Filter', group: 'side', sel: '.ctrl button', font: 'mono', pages: ['home'] },
     { key: 'nav', label: 'Navigation', group: 'side', sel: '.nav a', font: 'display' },
     { key: 'meta', label: 'Theme switch & footer', group: 'side', sel: '.meta', font: 'mono' },
 
-    { key: 'cap', label: 'Tile caption (hover)', group: 'home', sel: '.cap', font: 'mono', pages: ['home'] },
-    { key: 'list-title', label: 'List · title', group: 'home', sel: '.row .t', font: 'sans', pages: ['home'] },
-    { key: 'list-meta', label: 'List · number, category, year', group: 'home', sel: '.row .mono', font: 'mono', pages: ['home'] },
+    { key: 'cap', label: 'Tile caption (hover)', group: 'home', sel: '.cap', font: 'display', pages: ['home'] },
 
     { key: 'p-title', label: 'Project title', group: 'project', sel: '.p-head h1', font: 'display', pages: ['project'] },
     { key: 'p-desc', label: 'Project description', group: 'project', sel: '.p-head .desc', font: 'sans', pages: ['project'] },
