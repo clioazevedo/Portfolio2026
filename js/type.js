@@ -1,7 +1,7 @@
 /* Text styles — which texts can be restyled, and how a saved style becomes CSS.
    Loaded by every page (before main.js), by editor.html and inside the editor frame.
 
-   SITE.type = { brand: { font: 'sans', k: 1.2 }, … }
+   SITE.type = { brand: { font: 'display', k: 1.2 }, … }
      font  one of FONTS (left out = the role's default font)
      k     size multiplier (left out = 1). style.css reads it as var(--k-<role>)
            inside calc(), so a bigger name stays proportional on tablet/mobile. */
@@ -18,9 +18,9 @@
   /* group: where the text lives · sel: CSS selector · font: its default font */
   const ROLES = [
     { key: 'brand', label: 'Name', group: 'side', sel: '.brand', font: 'display' },
-    { key: 'tagline', label: 'Tagline', group: 'side', sel: '.tagline', font: 'mono' },
+    { key: 'tagline', label: 'Tagline', group: 'side', sel: '.tagline', font: 'display' },
     { key: 'nav', label: 'Navigation', group: 'side', sel: '.nav a', font: 'display' },
-    { key: 'meta', label: 'Theme switch & footer', group: 'side', sel: '.meta', font: 'mono' },
+    { key: 'meta', label: 'Theme switch & footer', group: 'side', sel: '.meta', font: 'display' },
 
     { key: 'cap', label: 'Tile caption (hover)', group: 'home', sel: '.cap', font: 'display', pages: ['home'] },
 
@@ -29,12 +29,12 @@
     { key: 'p-facts', label: 'Client, year, role…', group: 'project', sel: '.p-head .facts', font: 'mono', pages: ['project'] },
     { key: 'next', label: 'Next project', group: 'project', sel: '.next strong', font: 'display', pages: ['project'] },
 
-    { key: 'about-lead', label: 'Intro statement', group: 'about', sel: '.lead', font: 'sans', pages: ['about'] },
-    { key: 'about-body', label: 'Paragraph', group: 'about', sel: '.about-text .body', font: 'sans', pages: ['about'] },
-    { key: 'about-lists', label: 'Services, clients…', group: 'about', sel: '.details .mono', font: 'mono', pages: ['about'] },
+    { key: 'about-lead', label: 'Intro statement', group: 'about', sel: '.lead', font: 'display', pages: ['about'] },
+    { key: 'about-body', label: 'Paragraph', group: 'about', sel: '.about-text .body', font: 'display', pages: ['about'] },
+    { key: 'about-lists', label: 'Services, clients…', group: 'about', sel: '.details .mono', font: 'display', pages: ['about'] },
 
     { key: 'contact-email', label: 'Email (large)', group: 'contact', sel: '.contact .big', font: 'display', pages: ['contact'] },
-    { key: 'contact-rows', label: 'Details', group: 'contact', sel: '.c-rows', font: 'mono', pages: ['contact'] }
+    { key: 'contact-rows', label: 'Details', group: 'contact', sel: '.c-rows', font: 'display', pages: ['contact'] }
   ];
   const BY_KEY = Object.fromEntries(ROLES.map((r) => [r.key, r]));
 

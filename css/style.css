@@ -51,7 +51,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
-  font: 400 15px/1.5 var(--f-sans);
+  font: 500 15px/1.5 var(--f-cond);   /* one typeface across the site */
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   transition: background-color .3s var(--ease), color .3s var(--ease);
@@ -65,10 +65,10 @@ ol, ul { list-style: none; }
 :focus-visible { outline: 1px solid var(--fg); outline-offset: 3px; }
 
 .mono {
-  font-family: var(--f-mono);
+  font-family: var(--f-cond);
   font-size: 12px;
   line-height: 1.5;
-  letter-spacing: .06em;
+  letter-spacing: 0;
   text-transform: lowercase;
 }
 .mute { color: var(--mute); }
@@ -117,18 +117,7 @@ ol, ul { list-style: none; }
 }
 .m-col { display: grid; gap: var(--gap); align-content: start; min-width: 0; }
 
-/* home: one typeface throughout (Pablo Grotesk) */
-.home .top .seg button,
-.home .cap,
-.home .ph span {
-  font-family: var(--f-cond);
-  font-weight: var(--w-cond);
-  letter-spacing: -.02em;
-  text-transform: lowercase;
-}
 .home .top .meta { font-size: calc(16px * var(--k-meta, 1)); line-height: 1.4; }
-.home .cap { font-size: calc(14px * var(--k-cap, 1)); }
-.home .ph span { font-size: 13px; }
 
 /* ------------------------------------------------------------------
    Column 1 — sidebar
@@ -153,18 +142,18 @@ ol, ul { list-style: none; }
 .tagline {
   margin-top: 18px;
   max-width: 24ch;
-  font-family: var(--f-mono);
+  font-family: var(--f-cond);
   font-size: calc(12px * var(--k-tagline, 1));
   line-height: 1.5;
-  letter-spacing: .01em;
+  letter-spacing: 0;
   color: var(--mute);
 }
 
 .seg { display: flex; gap: 14px; }
 .seg button {
-  font-family: var(--f-mono);
+  font-family: var(--f-cond);
   font-size: 12px;
-  letter-spacing: .08em;
+  letter-spacing: 0;
   text-transform: lowercase;
   color: var(--mute);
   transition: color .25s var(--ease);
@@ -224,9 +213,9 @@ ol, ul { list-style: none; }
   justify-content: space-between;
   gap: 16px;
   padding: 44px 14px 12px;
-  font-family: var(--f-mono);
-  font-size: calc(12px * var(--k-cap, 1));
-  letter-spacing: .06em;
+  font-family: var(--f-cond);
+  font-size: calc(14px * var(--k-cap, 1));
+  letter-spacing: -.02em;
   text-transform: lowercase;
   color: #fff;
   background: linear-gradient(to top, rgba(0, 0, 0, .55), transparent);
@@ -248,8 +237,8 @@ ol, ul { list-style: none; }
 }
 .ph span {
   padding: 12px 14px;
-  font: 400 11px/1 var(--f-mono);
-  letter-spacing: .08em;
+  font: 500 13px/1 var(--f-cond);
+  letter-spacing: -.02em;
   text-transform: lowercase;
   color: rgba(255, 255, 255, .5);
 }
@@ -308,6 +297,15 @@ ol, ul { list-style: none; }
 }
 .next:hover strong { color: var(--mute); }
 
+/* project pages keep the original type mix: Instrument Sans for text,
+   DM Mono for details (the rest of the site is all Pablo Grotesk) */
+body[data-page="project"] { font-family: var(--f-sans); font-weight: 400; }
+[data-page="project"] .mono { font-family: var(--f-mono); letter-spacing: .06em; }
+[data-page="project"] .tagline { font-family: var(--f-mono); letter-spacing: .01em; }
+[data-page="project"] .seg button { font-family: var(--f-mono); letter-spacing: .08em; }
+[data-page="project"] .cap { font-family: var(--f-mono); font-size: calc(12px * var(--k-cap, 1)); letter-spacing: .06em; }
+[data-page="project"] .ph span { font: 400 11px/1 var(--f-mono); letter-spacing: .08em; }
+
 /* ------------------------------------------------------------------
    About
 ------------------------------------------------------------------- */
@@ -340,7 +338,7 @@ ol, ul { list-style: none; }
   width: 20px; height: 20px;
   border: 1px solid var(--fg);
   border-radius: 50%;
-  font: 400 14px/1 var(--f-mono);
+  font: 500 14px/1 var(--f-cond);
   transition: transform .3s var(--ease);
 }
 .details details[open] summary::after { content: '–'; }
