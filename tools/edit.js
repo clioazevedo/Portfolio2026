@@ -1,0 +1,261 @@
+/* Edit mode, inside the page itself. Added by tools/edit-server.mjs only —
+   the public site never loads this file.
+   Click a text and type · drop an image, GIF or video on a tile · Save. */
+(() => {
+  'use strict';
+  const EDIT = window.__EDIT__;
+  const S = window.SITE;
+  const MAX_SIDE = 2400;      // longest side of uploaded images, in px
+  const JPEG_QUALITY = 0.88;
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  const style = document.createElement('style');
+  style.textContent = `
+    [data-edit] { cursor: text; outline: 1px dashed transparent; outline-offset: 3px; min-width: 2ch; -webkit-user-select: text; user-select: text; }
+    [data-edit]:hover { outline-color: #0D99FF; }
+    [data-edit]:focus { outline: 1px solid #0D99FF; }
+    [data-edit]:empty::before { content: '…'; opacity: .5; }
+    .is-dropping { outline: 2px dashed #0D99FF !important; outline-offset: -2px; }
+    .e-tools { position: absolute; top: 8px; right: 8px; z-index: 2; display: flex; gap: 6px; opacity: 0; }
+    [data-drop]:hover > .e-tools, .e-tools:focus-within { opacity: 1; }
+    .e-btn { padding: 6px 10px; border-radius: 6px; background: rgba(0, 0, 0, .72); color: #fff; font: 12px/1 system-ui, sans-serif; }
+    .e-add { grid-column: 1 / -1; padding: 22px; border: 1px dashed var(--mute); border-radius: var(--radius); color: var(--mute); text-align: center; }
+    .e-more { justify-self: start; color: var(--mute); text-decoration: underline; }
+    .e-bar { position: fixed; right: 16px; bottom: 16px; z-index: 10; display: flex; align-items: center; gap: 14px;
+             padding: 8px 8px 8px 16px; border-radius: 999px; background: #fff; color: #111;
+             box-shadow: 0 6px 24px rgba(0, 0, 0, .35); font: 13px/1.3 system-ui, sans-serif; }
+    .e-bar button { padding: 9px 18px; border-radius: 999px; background: #0D99FF; color: #fff; font-weight: 600; }
+    .e-bar button:disabled { background: #ccc; cursor: default; }
+  `;
+  document.head.appendChild(style);
+
+  const bar = document.createElement('div');
+  bar.className = 'e-bar';
+  bar.innerHTML = '<span role="status"></span><button type="button" disabled>Salvar</button>';
+  document.body.appendChild(bar);
+  const statusEl = bar.querySelector('span');
+  const saveBtn = bar.querySelector('button');
+  const status = (msg) => { statusEl.textContent = msg; };
+
+  let dirty = false, changes = 0, saving = false;
+  const markDirty = () => { dirty = true; changes += 1; saveBtn.disabled = saving; status('Alterações não salvas'); };
+
+  const getAt = (path) => path.split('.').reduce((o, k) => o[k], S);
+  const setAt = (path, v) => {
+    const keys = path.split('.'); const last = keys.pop();
+    keys.reduce((o, k) => o[k], S)[last] = v;
+  };
+
+  /* redraw the page, keeping the About sections open or closed as they were */
+  function redraw() {
+    const open = $$('details').map((d) => d.open);
+    window.__render();
+    $$('details').forEach((d, i) => { if (i < open.length) d.open = open[i]; });
+  }
+
+  /* ---------- images ---------- */
+  const readFile = (file) => new Promise((res, rej) => {
+    const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(r.error); r.readAsDataURL(file);
+  });
+  const loadImg = (src) => new Promise((res, rej) => {
+    const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('formato que o navegador não lê')); im.src = src;
+  });
+  async function processImage(file) {
+    const raw = await readFile(file);
+    if (file.type === 'image/svg+xml' || file.type === 'image/gif') return raw; // keep vectors and animation
+    const im = await loadImg(raw);
+    const s = Math.min(1, MAX_SIDE / Math.max(im.naturalWidth, im.naturalHeight));
+    const c = document.createElement('canvas');
+    c.width = Math.round(im.naturalWidth * s); c.height = Math.round(im.naturalHeight * s);
+    const g = c.getContext('2d');
+    g.fillStyle = '#0E0E0D'; g.fillRect(0, 0, c.width, c.height); // transparent PNGs sit on the site background
+    g.imageSmoothingQuality = 'high';
+    g.drawImage(im, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', JPEG_QUALITY);
+  }
+
+  /* videos go straight to assets/ (too big to travel inside the Save) */
+  const VIDEO_TYPES = ['video/mp4', 'video/webm', 'video/quicktime', 'video/x-m4v'];
+  const MAX_VIDEO_MB = 100;
+  async function uploadVideo(file, spec) {
+    if (file.size > MAX_VIDEO_MB * 1024 * 1024) throw new Error(`vídeo maior que ${MAX_VIDEO_MB} MB — exporte uma versão mais leve`);
+    const [kind, i] = spec.split(':');
+    const q = new URLSearchParams({ dir: S.projects[i].slug, name: kind === 'cover' ? 'cover' : 'video' });
+    const res = await fetch(`/__edit/upload?${q}`, { method: 'POST', headers: { 'Content-Type': file.type }, body: file });
+    const out = await res.json();
+    if (!res.ok) throw new Error(out.error);
+    return out.path;
+  }
+
+  /* spec: cover:i · portrait · img:i:k (replace, or append if empty) · images:i (append) */
+  async function addImages(spec, fileList) {
+    const videoOk = spec !== 'portrait';
+    const files = [...fileList].filter((f) => f.type.startsWith('image/') || (videoOk && VIDEO_TYPES.includes(f.type)));
+    if (!files.length) { status(videoOk ? 'Só imagens, GIFs ou vídeos (mp4, mov, webm)' : 'Só arquivos de imagem'); return; }
+    status(files.some((f) => f.type.startsWith('video/')) ? 'Enviando vídeo…' : 'Preparando imagem…');
+    try {
+      const urls = [];
+      for (const f of files) urls.push(f.type.startsWith('video/') ? await uploadVideo(f, spec) : await processImage(f));
+      const [kind, i, k] = spec.split(':');
+      if (kind === 'cover') S.projects[i].cover = urls[0];
+      else if (kind === 'portrait') S.about.portrait = urls[0];
+      else {
+        const list = S.projects[i].images;
+        if (kind === 'img' && +k < list.length) list.splice(+k, 1, ...urls); else list.push(...urls);
+      }
+      markDirty(); redraw();
+    } catch (e) {
+      status(e instanceof TypeError ? 'Não enviou: a janela do Terminal foi fechada?' : `Não consegui usar o arquivo: ${e.message}`);
+    }
+  }
+
+  function removeImage(spec) {
+    const [kind, i, k] = spec.split(':');
+    if (kind === 'cover') S.projects[i].cover = '';
+    else if (kind === 'portrait') S.about.portrait = '';
+    else S.projects[i].images.splice(+k, 1);
+    markDirty(); redraw();
+  }
+
+  function pick(spec) {
+    const input = document.createElement('input');
+    input.type = 'file'; input.accept = spec === 'portrait' ? 'image/*' : `image/*,${VIDEO_TYPES.join(',')}`;
+    input.multiple = /^(img|images)/.test(spec);
+    input.onchange = () => { if (input.files.length) addImages(spec, input.files); };
+    input.click();
+  }
+
+  /* ---------- buttons added on top of the page after each draw ---------- */
+  const button = (label, cls, onClick) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = cls; b.textContent = label;
+    b.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); onClick(); });
+    return b;
+  };
+
+  function decorate() {
+    $$('[data-edit]').forEach((el) => {
+      el.setAttribute('contenteditable', 'plaintext-only');
+      el.spellcheck = false;
+      const link = el.closest('a');
+      if (link) link.draggable = false;
+    });
+
+    $$('[data-drop]').forEach((zone) => {
+      if (zone.querySelector(':scope > .e-tools')) return;
+      const spec = zone.dataset.drop;
+      const filled = !!zone.querySelector(':scope > img, :scope > video');
+      const tools = document.createElement('span');
+      tools.className = 'e-tools';
+      tools.appendChild(button(filled ? 'Trocar' : (spec === 'portrait' ? 'Escolher imagem' : 'Escolher imagem ou vídeo'), 'e-btn', () => pick(spec)));
+      if (filled) tools.appendChild(button('Remover', 'e-btn', () => removeImage(spec)));
+      zone.appendChild(tools);
+    });
+
+    const grid = document.querySelector('[data-add]');
+    if (grid && !document.querySelector('.e-add')) {
+      const spec = grid.dataset.add;
+      const add = button('+ adicionar imagens ou vídeos (clique ou solte aqui)', 'e-add', () => pick(spec));
+      add.dataset.addzone = spec;
+      grid.after(add);
+    }
+
+    $$('[data-list]').forEach((ul) => {
+      const key = ul.dataset.list;
+      const li = document.createElement('li');
+      li.appendChild(button('+ linha', 'e-more', () => {
+        S.about[key].push(key === 'recognition' ? { name: '', year: '' } : '');
+        markDirty(); redraw();
+        const added = $$(`[data-list="${key}"] [data-edit]`);
+        const first = added[added.length - (key === 'recognition' ? 2 : 1)];
+        if (first) first.focus();
+      }));
+      ul.appendChild(li);
+    });
+  }
+  window.__decorate = decorate;
+  decorate();
+
+  /* ---------- text ---------- */
+  document.addEventListener('input', (e) => {
+    const el = e.target.closest('[data-edit]');
+    if (!el) return;
+    setAt(el.dataset.edit, el.textContent.replace(/\s+/g, ' '));
+    markDirty();
+  });
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's') { e.preventDefault(); save(); return; }
+    const el = e.target.closest && e.target.closest('[data-edit]');
+    if (el && (e.key === 'Enter' || e.key === 'Escape')) { e.preventDefault(); el.blur(); }
+  });
+  /* links show a short form; while editing, show the full value */
+  document.addEventListener('focusin', (e) => {
+    const el = e.target.closest('[data-short]');
+    if (el) { const v = getAt(el.dataset.edit); el.textContent = v === '#' ? '' : v; }
+  });
+  document.addEventListener('focusout', (e) => {
+    if (!e.target.closest('[data-edit]')) return;
+    const el = e.target.closest('[data-edit]');
+    setAt(el.dataset.edit, el.textContent.trim());
+    // wait for the next field to take focus before redrawing under it
+    setTimeout(() => {
+      if (el.hasAttribute('data-short') && !document.activeElement.closest('[data-edit]')) redraw();
+    });
+  });
+  /* a click on editable text must not follow the link around it */
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a');
+    if (link && (e.target.closest('[data-edit]') || link.querySelector('[data-edit]'))) e.preventDefault();
+  }, true);
+
+  /* ---------- drag and drop ---------- */
+  const zoneOf = (e) => (e.target.closest ? e.target.closest('[data-drop], [data-addzone]') : null);
+  let hot = null;
+  const setHot = (z) => {
+    if (z === hot) return;
+    if (hot) hot.classList.remove('is-dropping');
+    hot = z;
+    if (hot) hot.classList.add('is-dropping');
+  };
+  document.addEventListener('dragover', (e) => { e.preventDefault(); setHot(zoneOf(e)); });
+  document.addEventListener('dragleave', (e) => { if (!e.relatedTarget) setHot(null); });
+  document.addEventListener('drop', (e) => {
+    e.preventDefault(); // never let the browser open the dropped file
+    const z = zoneOf(e);
+    setHot(null);
+    if (z && e.dataTransfer.files.length) addImages(z.dataset.drop || z.dataset.addzone, e.dataTransfer.files);
+  });
+
+  /* ---------- save ---------- */
+  async function save() {
+    if (!dirty || saving) return;
+    if (document.activeElement.closest('[data-edit]')) document.activeElement.blur();
+    saving = true; saveBtn.disabled = true; status('Salvando…');
+    const sent = changes;
+    try {
+      const res = await fetch('/__edit/save', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ version: EDIT.version, site: S })
+      });
+      const out = await res.json();
+      if (!res.ok) throw new Error(out.error);
+      EDIT.version = out.version;
+      if (sent === changes) { // nothing typed meanwhile: take what was written to disk
+        dirty = false;
+        out.site.projects.forEach((p, i) => Object.assign(S.projects[i], p));
+        ['profile', 'about', 'contact'].forEach((k) => Object.assign(S[k], out.site[k]));
+        redraw();
+        status('Salvo ✓');
+      } else status('Alterações não salvas');
+    } catch (e) {
+      status(e instanceof TypeError ? 'Não salvou: a janela do Terminal foi fechada?' : `Não salvou: ${e.message}`);
+    }
+    saving = false; saveBtn.disabled = !dirty;
+  }
+  saveBtn.addEventListener('click', save);
+
+  window.addEventListener('beforeunload', (e) => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+  window.addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); }); // Back button: reload fresh content
+  status('Modo de edição');
+})();
