@@ -1,7 +1,8 @@
 /* ==================================================================
    Clio Azevedo — Portfolio
    Home: top bar + 4 equal columns of covers.
-   Inner pages: column 1 = fixed info sidebar, columns 2–4 = content.
+   Project pages: the same top bar, then the project across the full width.
+   About, contact: column 1 = fixed info sidebar, columns 2–4 = content.
 ================================================================== */
 
 /* Pablo Grotesk — TRIAL version, Medium only. Trial fonts are for testing;
@@ -96,7 +97,9 @@ ol, ul { list-style: none; }
 /* ------------------------------------------------------------------
    Home — top bar + 4 equal columns of covers (no sidebar)
 ------------------------------------------------------------------- */
-.layout.home { grid-template-columns: minmax(0, 1fr); align-content: start; }
+.layout.home,
+.layout.no-side { grid-template-columns: minmax(0, 1fr); align-content: start; }
+.layout.no-side .main { grid-column: 1; }
 .home .main { grid-column: 1; display: block; }
 .top {
   display: grid;
@@ -117,7 +120,7 @@ ol, ul { list-style: none; }
 }
 .m-col { display: grid; gap: var(--gap); align-content: start; min-width: 0; }
 
-.home .top .meta { font-size: calc(16px * var(--k-meta, 1)); line-height: 1.4; }
+.top .meta { font-size: calc(16px * var(--k-meta, 1)); line-height: 1.4; }
 
 /* ------------------------------------------------------------------
    Column 1 — sidebar
@@ -248,13 +251,16 @@ ol, ul { list-style: none; }
 /* ------------------------------------------------------------------
    Project page
 ------------------------------------------------------------------- */
+/* same 4 columns as the top bar: number + title | description | — | facts,
+   so the facts sit against the right edge, one empty column from the text */
 .p-head {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--gap);
-  padding: 16px 0 28px;
+  padding: 0 0 28px;
 }
+.p-head .facts { grid-column: 4; }
 .p-head h1 {
   margin-top: 8px;
   font-family: var(--f-cond);
@@ -270,7 +276,7 @@ ol, ul { list-style: none; }
 .p-head .facts { padding-top: 26px; font-size: calc(12px * var(--k-p-facts, 1)); text-transform: uppercase; }
 .facts div {
   display: grid;
-  grid-template-columns: 15ch 1fr;
+  grid-template-columns: 13ch 1fr;
   gap: 12px;
   padding: 7px 0;
   border-bottom: 1px solid var(--line);
@@ -302,8 +308,6 @@ ol, ul { list-style: none; }
    DM Mono for details (the rest of the site is all Pablo Grotesk) */
 body[data-page="project"] { font-family: var(--f-sans); font-weight: 400; }
 [data-page="project"] .mono { font-family: var(--f-mono); letter-spacing: .06em; }
-[data-page="project"] .tagline { font-family: var(--f-mono); letter-spacing: .01em; }
-[data-page="project"] .seg button { font-family: var(--f-mono); letter-spacing: .08em; }
 [data-page="project"] .cap { font-family: var(--f-mono); font-size: calc(12px * var(--k-cap, 1)); letter-spacing: .06em; }
 [data-page="project"] .ph span { font: 400 11px/1 var(--f-mono); letter-spacing: .08em; }
 
@@ -396,6 +400,7 @@ a.c-row:hover span:nth-child(2) { color: var(--mute); }
   .grid .tile[style*="span 3"],
   .grid .tile[style*="span 2"] { grid-column: span 2 !important; }
   .p-head { grid-template-columns: 1fr; padding-bottom: 16px; }
+  .p-head .facts { grid-column: auto; }
   .p-head .desc, .p-head .facts { padding-top: 16px; }
   .about-img { grid-column: 1 / -1; position: static; aspect-ratio: 4 / 3; }
   .about-text { grid-column: 1 / -1; padding: 16px 8px 40px; }

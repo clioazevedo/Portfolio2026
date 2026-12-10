@@ -45,7 +45,7 @@
     }; });
   }
 
-  /* ---------- Top bar (home only, no sidebar) ---------- */
+  /* ---------- Top bar (home and project pages, no sidebar) ---------- */
   function renderTop() {
     $('#top').innerHTML = `
       <a class="brand" href="index.html" aria-label="Clio Azevedo — home">Clio Azevedo</a>
@@ -54,9 +54,9 @@
     bindTheme();
   }
 
-  /* ---------- Sidebar (column 1 — project, about, contact) ---------- */
+  /* ---------- Sidebar (column 1 — about, contact) ---------- */
   function renderSidebar() {
-    const current = page === 'project' ? 'home' : page;
+    const current = page;
     const nav = [['home', 'Work', 'index.html'], ['about', 'About', 'about.html'], ['contact', 'Contact', 'contact.html']];
 
     $('#side').innerHTML = `
@@ -221,7 +221,8 @@
   /* ---------- Boot ---------- */
   function render() {
     P.forEach((p, i) => { p.n = String(i + 1).padStart(2, '0'); });
-    if (page === 'home') { renderTop(); home(); } else renderSidebar();
+    if (page === 'home' || page === 'project') renderTop(); else renderSidebar();
+    if (page === 'home') home();
     if (page === 'project') project();
     if (page === 'about') about();
     if (page === 'contact') contact();
