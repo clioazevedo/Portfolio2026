@@ -17,7 +17,7 @@ window.SITE = {
   "projects": [
     {
       "slug": "project-01",
-      "title": "Arezzo: sempre presente",
+      "title": "Arezzo: Sempre Presente",
       "cat": "Art Direction",
       "year": "2026",
       "colors": [
@@ -32,13 +32,20 @@ window.SITE = {
       "images": [
         "assets/project-01/img-c3a8bb55.jpg",
         "assets/project-01/img-225eca15.jpg",
-        "assets/project-01/img-bf7344e1.jpg",
-        "assets/project-01/img-96a20e03.jpg",
+        "assets/project-01/img-a9f7ce41.jpg",
+        "assets/project-01/img-fd61e497.jpg",
         "assets/project-01/img-d6da8a3f.jpg",
+        "assets/project-01/video-1c9f923f.mp4",
         "assets/project-01/img-83173c0e.jpg",
         "assets/project-01/img-3634ce99.jpg",
-        "assets/project-01/img-18845dd4.jpg",
-        "assets/project-01/img-cec5131a.jpg"
+        "assets/project-01/img-a9ed3583.jpg",
+        "assets/project-01/img-32b175be.jpg",
+        "assets/project-01/img-5242e36f.jpg",
+        "assets/project-01/img-338e879d.jpg",
+        "assets/project-01/img-1f2e273c.jpg",
+        "assets/project-01/img-c0fd2b93.jpg",
+        "assets/project-01/img-6d1045ca.jpg",
+        "assets/project-01/img-7d4e090d.jpg"
       ],
       "layout": [
         [
@@ -62,8 +69,28 @@ window.SITE = {
           1
         ],
         [
+          1,
+          1
+        ],
+        [
           3,
           3
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
         ]
       ]
     },
