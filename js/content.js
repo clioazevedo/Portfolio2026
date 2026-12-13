@@ -34,7 +34,8 @@ window.SITE = {
         "assets/project-01/img-d6da8a3f.jpg",
         "assets/project-01/img-83173c0e.jpg",
         "assets/project-01/img-3634ce99.jpg",
-        "assets/project-01/img-b3e3be14.jpg"
+        "assets/project-01/img-18845dd4.jpg",
+        "assets/project-01/img-cec5131a.jpg"
       ],
       "cols3": [
         3

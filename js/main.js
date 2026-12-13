@@ -72,31 +72,38 @@
   }
 
   /* ---------- Project page layout ----------
-     A 6-column grid. Horizontal files take a whole row at their own
-     proportions. Vertical files, cut to 4:5, sit side by side in rows of 2
-     — or of 3 when the row's first image is listed in the project's
-     "cols3" (indexes into "images"; switched in the editor).
-     Orientation is read from each file once it loads; until then a file
-     counts as vertical, and the page redraws if it turns out horizontal. */
+     The images are laid out in rows of 1, 2 or 3 columns, all tiles of a row
+     the same size. A project's "layout" lists its rows in order as
+     [columns, number of images], taking the images one after another; it is
+     written by the editor's row buttons. Images it doesn't cover are grouped
+     automatically: vertical files in pairs (or threes from an index in the
+     old "cols3" list), horizontal files one per row.
+     Tile shape: a row whose first file is vertical is cut to 4:5; a row whose
+     first file is horizontal takes that file's proportions. Orientation is
+     read from each file once it loads; until then a file counts as vertical,
+     and the page redraws when one turns out horizontal. */
   const PLACEHOLDER_ROWS = ['v', 'v', 'h', 'v', 'v', 'h']; // shown until images are added
   const DIMS = new Map(); // src -> [width, height], filled as files load
   let redrawSoon = 0;
+  const isWide = (src) => { const d = DIMS.get(src); return !!d && d[0] > d[1]; };
 
   function projectRows(p, kinds) {
-    const three = new Set(p.cols3 || []);
-    const out = [];
-    for (let k = 0; k < kinds.length;) {
-      if (kinds[k] === 'h') { out.push({ k, kind: 'h', span: 6 }); k += 1; continue; }
-      const n = three.has(k) ? 3 : 2, start = k;
-      let c = 0;
-      for (; c < n && k < kinds.length && kinds[k] !== 'h'; c += 1, k += 1) {
-        out.push({ k, kind: 'v', span: 6 / n, start, n });
-      }
-      // while editing, an unfinished row shows empty slots; a file dropped
-      // there is inserted at this point of the sequence
-      if (EDIT) for (; c < n; c += 1) out.push({ k, kind: 'v', span: 6 / n, start, n, gap: true });
+    const rows = [];
+    let k = 0;
+    for (const [cols, count] of p.layout || []) {
+      if (k >= kinds.length) break;
+      const c = Math.max(1, Math.min(count, kinds.length - k));
+      rows.push({ cols: Math.max(1, Math.min(3, cols)), start: k, count: c });
+      k += c;
     }
-    return out;
+    const three = new Set(p.cols3 || []);
+    while (k < kinds.length) {
+      if (kinds[k] === 'h') { rows.push({ cols: 1, start: k, count: 1 }); k += 1; continue; }
+      const cols = three.has(k) ? 3 : 2, start = k;
+      while (k < kinds.length && k - start < cols && kinds[k] !== 'h') k += 1;
+      rows.push({ cols, start, count: k - start });
+    }
+    return rows;
   }
 
   function watchTiles(root) {
@@ -163,15 +170,26 @@
     document.title = `${p.title} — Clio Azevedo`;
 
     const imgs = p.images || [];
-    /* the real images, then — while editing, or before any image exists —
-       the placeholders left over from the sample sequence, ready for a drop */
-    const extra = EDIT || !imgs.length ? PLACEHOLDER_ROWS.slice(imgs.length) : [];
-    const kinds = [...imgs.map((src) => { const d = DIMS.get(src); return d && d[0] > d[1] ? 'h' : 'v'; }), ...extra];
-    const tiles = projectRows(p, kinds).map(({ k, kind, span, start, n, gap }) => {
-      const d = DIMS.get(imgs[k]);
-      const style = kind === 'h' ? (d ? ` style="aspect-ratio:${d[0]}/${d[1]}"` : '') : ` style="grid-column:span ${span}"`;
-      const row = kind === 'v' ? hook('data-row', `${i}:${start}:${n}`) : '';
-      return `<div class="tile t-${kind}"${style}${hook('data-drop', `${gap ? 'ins' : 'img'}:${i}:${k}`)}${row}>${media(p, k, gap ? '' : imgs[k], true)}</div>`;
+    /* placeholders: a sample sequence until images exist; while editing,
+       one empty row after the images, ready for a drop */
+    const extra = !imgs.length ? PLACEHOLDER_ROWS : EDIT ? ['v', 'v'] : [];
+    const kinds = [...imgs.map((src) => (isWide(src) ? 'h' : 'v')), ...extra];
+    const real = projectRows(p, kinds.slice(0, imgs.length));
+    const rows = [...real, ...projectRows({}, extra).map((r) => ({ ...r, start: r.start + imgs.length }))];
+    const tiles = rows.map(({ cols, start, count }, r) => {
+      const first = kinds[start], d = DIMS.get(imgs[start]);
+      const ratio = first === 'h' ? (d ? `${d[0]}/${d[1]}` : '16/9') : (cols === 1 && d ? `${d[0]}/${d[1]}` : '4/5');
+      const cells = [];
+      for (let k = start; k < start + count; k += 1) {
+        cells.push(`<div class="tile"${hook('data-drop', `img:${i}:${k}`)}>${media(p, k, imgs[k], true)}</div>`);
+      }
+      // while editing, empty slots of a real row take a file at that point
+      if (EDIT && r < real.length) {
+        for (let c = count; c < cols; c += 1) {
+          cells.push(`<div class="tile"${hook('data-drop', `ins:${i}:${start + count}:${r}`)}>${media(p, start + c)}</div>`);
+        }
+      }
+      return `<div class="prow" style="--cols:${cols};--ratio:${ratio}"${r < real.length ? hook('data-row', `${i}:${r}:${cols}:${real.length}`) : ''}>${cells.join('')}</div>`;
     }).join('');
 
     $('#main').innerHTML = `
@@ -248,5 +266,9 @@
     if (window.__decorate) window.__decorate();
   }
   render();
-  if (EDIT) window.__render = render;
+  if (EDIT) {
+    window.__render = render;
+    /* the rows of project i as drawn now, for the editor's row buttons */
+    window.__rows = (i) => projectRows(P[i], (P[i].images || []).map((s) => (isWide(s) ? 'h' : 'v')));
+  }
 })();
