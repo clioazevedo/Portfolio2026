@@ -113,44 +113,91 @@ window.SITE = {
     },
     {
       "slug": "project-03",
-      "title": "Project Three",
+      "title": "Lancome - MOTHER'S DAY",
       "cat": "Art Direction",
-      "year": "2025",
+      "year": "2026",
       "colors": [
         "#2B4EFF",
         "#070B22"
       ],
-      "client": "Client Name",
-      "role": "Art Direction",
-      "deliverables": "Editorial, Photography Direction",
+      "client": "l'oréal - lancôme",
+      "role": "design, art direction",
+      "deliverables": "Renata marques, joão rios",
       "desc": "Placeholder text. A short paragraph about the brief, the idea and the result of this project, in two or three sentences.",
       "cover": "assets/project-03/cover-2b0bf78f.mp4",
-      "images": []
-    },
-    {
-      "slug": "project-04",
-      "title": "Itaipava: Carnaval",
-      "cat": "Art Direction",
-      "year": "2025",
-      "colors": [
-        "#E7DCC8",
-        "#2B261D"
-      ],
-      "client": "Client Name",
-      "role": "Art Direction",
-      "deliverables": "Campaign, Print, Out of Home",
-      "desc": "Placeholder text. A short paragraph about the brief, the idea and the result of this project, in two or three sentences.",
-      "cover": "assets/project-04/cover-895e9903.jpg",
       "images": [
-        "assets/project-04/img-b4a6d5e8.jpg",
-        "assets/project-04/video-fa0265b4.mp4",
-        "assets/project-04/img-26c95199.jpg"
+        "https://vimeo.com/1254999903?share=copy&fl=sv&fe=ci",
+        "assets/project-03/img-ec295fa7.jpg",
+        "assets/project-03/img-ffc6b006.jpg",
+        "assets/project-03/img-2b3afb04.jpg",
+        "assets/project-03/img-64ceb0e7.jpg",
+        "assets/project-03/img-5b837197.jpg",
+        "assets/project-03/img-896fe4e2.jpg",
+        "assets/project-03/img-f70b5aff.jpg",
+        "assets/project-03/img-e050193a.jpg",
+        "assets/project-03/img-049e49e0.jpg"
       ],
       "layout": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
         [
           2,
           2
         ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "slug": "project-04",
+      "title": "Itaipava Carnaval - 2026",
+      "cat": "Art Direction",
+      "year": "2026",
+      "colors": [
+        "#E7DCC8",
+        "#2B261D"
+      ],
+      "client": "Itaipava",
+      "role": "Art Direction",
+      "deliverables": "guilherme aché, vinicius oliveira,pedro carreira, ana scala, daniel tomazini, flávio tarta & pedro batista.",
+      "desc": "Placeholder text. A short paragraph about the brief, the idea and the result of this project, in two or three sentences.",
+      "cover": "assets/project-04/cover-895e9903.jpg",
+      "images": [
+        "https://vimeo.com/1254987987?share=copy&fl=sv&fe=ci",
+        "assets/project-04/img-b4a6d5e8.jpg",
+        "assets/project-04/video-fa0265b4.mp4",
+        "assets/project-04/img-26c95199.jpg",
+        "assets/project-04/video-8c230330.mp4",
+        "assets/project-04/video-fbd27794.mp4",
+        "assets/project-04/video-c8ffaa7b.mp4",
+        "assets/project-04/video-684caec1.mp4",
+        "assets/project-04/video-2ef5c8f0.mp4",
+        "assets/project-04/video-667ab234.mp4",
+        "assets/project-04/video-c670529c.mp4",
+        "assets/project-04/img-1271cc15.jpg",
+        "assets/project-04/img-5c6694d2.jpg"
+      ],
+      "layout": [
         [
           1,
           1
@@ -166,6 +213,18 @@ window.SITE = {
         [
           3,
           3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          1
         ]
       ]
     },
@@ -219,19 +278,52 @@ window.SITE = {
     },
     {
       "slug": "project-08",
-      "title": "Project Eight",
+      "title": "PURINA - WALK ME HOME",
       "cat": "Art Direction",
-      "year": "2023",
+      "year": "2026",
       "colors": [
         "#8C8C86",
         "#141413"
       ],
-      "client": "Client Name",
-      "role": "Art Direction",
-      "deliverables": "Editorial, Print",
+      "client": "PURINA",
+      "role": "DEISGN, ART DIRECTION",
+      "deliverables": "PEDRO CARREIRA, FLÁVIO TARTA & EDUARDO BALLOUSIER",
       "desc": "Placeholder text. A short paragraph about the brief, the idea and the result of this project, in two or three sentences.",
       "cover": "assets/project-08/cover-953d3ed4.mp4",
-      "images": []
+      "images": [
+        "https://vimeo.com/1255002683?share=copy&fl=sv&fe=ci",
+        "assets/project-08/img-672c21c4.jpg",
+        "assets/project-08/img-ca12a911.jpg",
+        "assets/project-08/img-cd404126.jpg",
+        "assets/project-08/img-6292378b.jpg",
+        "assets/project-08/img-1c25a699.jpg"
+      ],
+      "layout": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ]
     }
   ],
   "about": {
