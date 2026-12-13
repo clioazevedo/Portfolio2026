@@ -71,45 +71,36 @@
     bindTheme();
   }
 
-  /* ---------- Variable layout (project pages) ----------
-     Each entry is [columns spanned (of 3), aspect ratio]. Rows always add
-     up to 3, so the grid stays tight at any number of images. */
-  const PATTERN_PROJECT = [[3, '16/9'], [1, '4/5'], [2, '16/10'], [3, '21/9'], [2, '16/10'], [1, '4/5']];
+  /* ---------- Project page layout ----------
+     Two columns. Vertical files sit two by two, side by side, cut to 4:5.
+     Horizontal files take a whole row at their own proportions. The
+     orientation is read from each file once it loads, so the order of the
+     images alone decides the layout. */
+  const PLACEHOLDER_ROWS = ['v', 'v', 'h', 'v', 'v', 'h']; // shown until images are added
 
-  /* In every row ONE tile (the widest) carries the aspect ratio — the
-     "anchor". The others stretch to the row height, so tiles in the same
-     row always share exactly the same top and bottom edges. */
-  const markAnchor = (row) => {
-    const a = row.reduce((m, c) => (c.span > m.span ? c : m), row[0]);
-    a.anchor = true;
-  };
-  const sizeStyle = ({ span, ratio, anchor }) =>
-    `grid-column:span ${span}${anchor ? `;aspect-ratio:${ratio}` : ''}`;
-
-  function layout(items, pattern) {
-    const out = [];
-    let row = [], used = 0;
-    items.forEach((it, i) => {
-      const [span, ratio] = pattern[i % pattern.length];
-      const cell = { it, span, ratio, anchor: false };
-      out.push(cell); row.push(cell); used += span;
-      if (used >= 3) { markAnchor(row); row = []; used = 0; }
+  function fitTiles(root) {
+    $$('.tile', root).forEach((tile) => {
+      const m = tile.querySelector(':scope > img, :scope > video');
+      if (!m) return;
+      const apply = () => {
+        const w = m.naturalWidth || m.videoWidth, h = m.naturalHeight || m.videoHeight;
+        if (!w || !h) return;
+        const wide = w > h;
+        tile.classList.toggle('t-h', wide);
+        tile.classList.toggle('t-v', !wide);
+        tile.style.aspectRatio = wide ? `${w}/${h}` : '';
+      };
+      apply();
+      m.addEventListener(m.tagName === 'VIDEO' ? 'loadedmetadata' : 'load', apply, { once: true });
     });
-    if (row.length) { // close an incomplete last row
-      const last = row[row.length - 1];
-      last.span += 3 - used;
-      last.ratio = last.span === 3 ? '21/9' : '16/10';
-      markAnchor(row);
-    }
-    return out;
   }
 
   /* image or video if `src` is set, otherwise a colour placeholder.
      Videos play on their own, silent and looping, like a GIF. */
   const isVideo = (src) => /\.(mp4|webm|mov|m4v)$/i.test(String(src));
-  function media(p, k = 0, src = '') {
+  function media(p, k = 0, src = '', eager = false) {
     if (src && isVideo(src)) return `<video src="${esc(src)}" autoplay muted loop playsinline preload="metadata" aria-label="${esc(p.title)}"></video>`;
-    if (src) return `<img src="${esc(src)}" alt="${esc(p.title)}" loading="lazy">`;
+    if (src) return `<img src="${esc(src)}" alt="${esc(p.title)}"${eager ? '' : ' loading="lazy"'}>`;
     const [a, b] = k % 2 ? [p.colors[1], p.colors[0]] : p.colors;
     return `<div class="ph" style="--a:${a};--b:${b};--r:${(160 + k * 47) % 360}deg" role="img" aria-label="Placeholder image — ${esc(p.title)}"><span>Placeholder ${k + 1}</span></div>`;
   }
@@ -152,9 +143,12 @@
     document.title = `${p.title} — Clio Azevedo`;
 
     const imgs = p.images || [];
-    const count = imgs.length || 6; // 6 placeholders until images are added
-    const tiles = layout(Array.from({ length: count }), PATTERN_PROJECT)
-      .map((c, k) => `<div class="tile" style="${sizeStyle(c)}"${hook('data-drop', `img:${i}:${k}`)}>${media(p, k, imgs[k])}</div>`).join('');
+    /* the real images, then — while editing, or before any image exists —
+       the placeholders left over from the sample sequence, ready for a drop */
+    const extra = EDIT || !imgs.length ? PLACEHOLDER_ROWS.slice(imgs.length) : [];
+    const tiles = [...imgs.map(() => 'v'), ...extra]
+      .map((kind, k) => `<div class="tile t-${kind}"${hook('data-drop', `img:${i}:${k}`)}>${media(p, k, imgs[k], true)}</div>`)
+      .join('');
 
     $('#main').innerHTML = `
       <header class="p-head">
@@ -167,10 +161,11 @@
           <div><dt class="mute">Deliverables</dt><dd${ed(`projects.${i}.deliverables`)}>${esc(p.deliverables)}</dd></div>
         </dl>
       </header>
-      <div class="view grid"${hook('data-add', `images:${i}`)}>${tiles}</div>
+      <div class="view pgrid"${hook('data-add', `images:${i}`)}>${tiles}</div>
       <a class="next" href="project.html?p=${encodeURIComponent(next.slug)}">
         <span class="mono mute">Next project</span><strong>${esc(next.title)} →</strong>
       </a>`;
+    fitTiles($('#main'));
   }
 
   /* ---------- About ---------- */

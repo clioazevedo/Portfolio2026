@@ -29,7 +29,9 @@ window.SITE = {
       "deliverables": "Campaign, Key Visual, Social",
       "desc": "Placeholder text. A short paragraph about the brief, the idea and the result of this project, in two or three sentences.",
       "cover": "assets/project-01/cover-37843b92.jpg",
-      "images": []
+      "images": [
+        "assets/project-01/img-96a20e03.jpg"
+      ]
     },
     {
       "slug": "project-02",
