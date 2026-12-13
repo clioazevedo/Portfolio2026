@@ -30,7 +30,14 @@ window.SITE = {
       "desc": "Placeholder text. A short paragraph about the brief, the idea and the result of this project, in two or three sentences.",
       "cover": "assets/project-01/cover-37843b92.jpg",
       "images": [
-        "assets/project-01/img-96a20e03.jpg"
+        "assets/project-01/img-96a20e03.jpg",
+        "assets/project-01/img-d6da8a3f.jpg",
+        "assets/project-01/img-83173c0e.jpg",
+        "assets/project-01/img-3634ce99.jpg",
+        "assets/project-01/img-b3e3be14.jpg"
+      ],
+      "cols3": [
+        3
       ]
     },
     {

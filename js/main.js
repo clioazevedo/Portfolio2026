@@ -72,23 +72,43 @@
   }
 
   /* ---------- Project page layout ----------
-     Two columns. Vertical files sit two by two, side by side, cut to 4:5.
-     Horizontal files take a whole row at their own proportions. The
-     orientation is read from each file once it loads, so the order of the
-     images alone decides the layout. */
+     A 6-column grid. Horizontal files take a whole row at their own
+     proportions. Vertical files, cut to 4:5, sit side by side in rows of 2
+     — or of 3 when the row's first image is listed in the project's
+     "cols3" (indexes into "images"; switched in the editor).
+     Orientation is read from each file once it loads; until then a file
+     counts as vertical, and the page redraws if it turns out horizontal. */
   const PLACEHOLDER_ROWS = ['v', 'v', 'h', 'v', 'v', 'h']; // shown until images are added
+  const DIMS = new Map(); // src -> [width, height], filled as files load
+  let redrawSoon = 0;
 
-  function fitTiles(root) {
+  function projectRows(p, kinds) {
+    const three = new Set(p.cols3 || []);
+    const out = [];
+    for (let k = 0; k < kinds.length;) {
+      if (kinds[k] === 'h') { out.push({ k, kind: 'h', span: 6 }); k += 1; continue; }
+      const n = three.has(k) ? 3 : 2, start = k;
+      let c = 0;
+      for (; c < n && k < kinds.length && kinds[k] !== 'h'; c += 1, k += 1) {
+        out.push({ k, kind: 'v', span: 6 / n, start, n });
+      }
+      // while editing, an unfinished row shows empty slots; a file dropped
+      // there is inserted at this point of the sequence
+      if (EDIT) for (; c < n; c += 1) out.push({ k, kind: 'v', span: 6 / n, start, n, gap: true });
+    }
+    return out;
+  }
+
+  function watchTiles(root) {
     $$('.tile', root).forEach((tile) => {
       const m = tile.querySelector(':scope > img, :scope > video');
       if (!m) return;
+      const src = m.getAttribute('src');
       const apply = () => {
         const w = m.naturalWidth || m.videoWidth, h = m.naturalHeight || m.videoHeight;
-        if (!w || !h) return;
-        const wide = w > h;
-        tile.classList.toggle('t-h', wide);
-        tile.classList.toggle('t-v', !wide);
-        tile.style.aspectRatio = wide ? `${w}/${h}` : '';
+        if (!w || !h || DIMS.has(src)) return;
+        DIMS.set(src, [w, h]);
+        if (w > h && !redrawSoon) redrawSoon = requestAnimationFrame(() => { redrawSoon = 0; render(); }); // it was laid out as vertical
       };
       apply();
       m.addEventListener(m.tagName === 'VIDEO' ? 'loadedmetadata' : 'load', apply, { once: true });
@@ -146,9 +166,13 @@
     /* the real images, then — while editing, or before any image exists —
        the placeholders left over from the sample sequence, ready for a drop */
     const extra = EDIT || !imgs.length ? PLACEHOLDER_ROWS.slice(imgs.length) : [];
-    const tiles = [...imgs.map(() => 'v'), ...extra]
-      .map((kind, k) => `<div class="tile t-${kind}"${hook('data-drop', `img:${i}:${k}`)}>${media(p, k, imgs[k], true)}</div>`)
-      .join('');
+    const kinds = [...imgs.map((src) => { const d = DIMS.get(src); return d && d[0] > d[1] ? 'h' : 'v'; }), ...extra];
+    const tiles = projectRows(p, kinds).map(({ k, kind, span, start, n, gap }) => {
+      const d = DIMS.get(imgs[k]);
+      const style = kind === 'h' ? (d ? ` style="aspect-ratio:${d[0]}/${d[1]}"` : '') : ` style="grid-column:span ${span}"`;
+      const row = kind === 'v' ? hook('data-row', `${i}:${start}:${n}`) : '';
+      return `<div class="tile t-${kind}"${style}${hook('data-drop', `${gap ? 'ins' : 'img'}:${i}:${k}`)}${row}>${media(p, k, gap ? '' : imgs[k], true)}</div>`;
+    }).join('');
 
     $('#main').innerHTML = `
       <header class="p-head">
@@ -165,7 +189,7 @@
       <a class="next" href="project.html?p=${encodeURIComponent(next.slug)}">
         <span class="mono mute">Next project</span><strong>${esc(next.title)} →</strong>
       </a>`;
-    fitTiles($('#main'));
+    watchTiles($('#main'));
   }
 
   /* ---------- About ---------- */

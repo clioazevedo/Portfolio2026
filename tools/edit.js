@@ -87,7 +87,13 @@
     return out.path;
   }
 
-  /* spec: cover:i · portrait · img:i:k (replace, or append if empty) · images:i (append) */
+  /* "cols3" holds image indexes; move them when images before them shift */
+  function shiftCols(p, from, delta) {
+    if (!p.cols3 || !delta) return;
+    p.cols3 = [...new Set(p.cols3.map((x) => (x > from ? x + delta : x)))].filter((x) => x >= 0);
+  }
+
+  /* spec: cover:i · portrait · img:i:k (replace, or append if empty) · ins:i:k (insert before k) · images:i (append) */
   async function addImages(spec, fileList) {
     const videoOk = spec !== 'portrait';
     const files = [...fileList].filter((f) => f.type.startsWith('image/') || (videoOk && VIDEO_TYPES.includes(f.type)));
@@ -101,7 +107,7 @@
       else if (kind === 'portrait') S.about.portrait = urls[0];
       else {
         const list = S.projects[i].images;
-        if (kind === 'img' && +k < list.length) list.splice(+k, 1, ...urls); else list.push(...urls);
+        if (kind === 'ins') { list.splice(+k, 0, ...urls); shiftCols(S.projects[i], +k - 1, urls.length); } else if (kind === 'img' && +k < list.length) { list.splice(+k, 1, ...urls); shiftCols(S.projects[i], +k, urls.length - 1); } else list.push(...urls);
       }
       markDirty(); redraw();
     } catch (e) {
@@ -113,14 +119,24 @@
     const [kind, i, k] = spec.split(':');
     if (kind === 'cover') S.projects[i].cover = '';
     else if (kind === 'portrait') S.about.portrait = '';
-    else S.projects[i].images.splice(+k, 1);
+    else { S.projects[i].images.splice(+k, 1); shiftCols(S.projects[i], +k, -1); }
+    markDirty(); redraw();
+  }
+
+  /* a row of vertical images: 2 or 3 side by side */
+  function setRow(i, start, n) {
+    const p = S.projects[i];
+    const set = new Set(p.cols3 || []);
+    if (n === 3) set.add(start); else set.delete(start);
+    p.cols3 = [...set].sort((a, b) => a - b);
+    if (!p.cols3.length) delete p.cols3;
     markDirty(); redraw();
   }
 
   function pick(spec) {
     const input = document.createElement('input');
     input.type = 'file'; input.accept = spec === 'portrait' ? 'image/*' : `image/*,${VIDEO_TYPES.join(',')}`;
-    input.multiple = /^(img|images)/.test(spec);
+    input.multiple = /^(img|ins|images)/.test(spec);
     input.onchange = () => { if (input.files.length) addImages(spec, input.files); };
     input.click();
   }
@@ -149,6 +165,10 @@
       tools.className = 'e-tools';
       tools.appendChild(button(filled ? 'Trocar' : (spec === 'portrait' ? 'Escolher imagem' : 'Escolher imagem ou vídeo'), 'e-btn', () => pick(spec)));
       if (filled) tools.appendChild(button('Remover', 'e-btn', () => removeImage(spec)));
+      if (zone.dataset.row) {
+        const [i, start, n] = zone.dataset.row.split(':').map(Number);
+        tools.appendChild(button(n === 3 ? 'Linha de 2' : 'Linha de 3', 'e-btn', () => setRow(i, start, n === 3 ? 2 : 3)));
+      }
       zone.appendChild(tools);
     });
 

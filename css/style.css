@@ -196,13 +196,13 @@ ol, ul { list-style: none; }
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--gap);
 }
-/* project pages: 2 columns — verticals in pairs (4:5), horizontals full row */
+/* project pages: verticals (4:5) in rows of 2 or 3, horizontals full row */
 .pgrid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: var(--gap);
 }
-.pgrid .t-v { grid-column: span 1; aspect-ratio: 4 / 5; }
+.pgrid .t-v { aspect-ratio: 4 / 5; }
 .pgrid .t-h { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
 
 .tile {
@@ -418,6 +418,7 @@ a.c-row:hover span:nth-child(2) { color: var(--mute); }
 }
 @media (max-width: 560px) {
   .pgrid { grid-template-columns: 1fr; }
+  .pgrid .tile { grid-column: 1 / -1 !important; }
   .grid { grid-template-columns: 1fr; }
   .grid .tile { grid-column: 1 / -1 !important; aspect-ratio: 4 / 3 !important; }
   .cap { opacity: 1; padding-top: 30px; }
