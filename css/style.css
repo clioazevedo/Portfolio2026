@@ -270,7 +270,8 @@ ol, ul { list-style: none; }
   gap: var(--gap);
   padding: 0 0 28px;
 }
-.p-head .facts { grid-column: 4; }
+/* facts: one column wide, pulled in from the right edge */
+.p-head .facts { grid-column: 3 / span 2; justify-self: end; width: calc((100% - var(--gap)) / 2); margin-right: 15%; }
 .p-head h1 {
   margin-top: 8px;
   font-family: var(--f-cond);
@@ -280,10 +281,9 @@ ol, ul { list-style: none; }
   letter-spacing: -.02em;
   text-transform: lowercase;
 }
-/* description stays in a narrower measure so it never runs into the
-   facts column on its right */
-.p-head .desc { padding-top: 26px; max-width: 30ch; font-size: calc(14px * var(--k-p-desc, 1)); line-height: 1.5; text-wrap: pretty; }
-.p-head .facts { padding-top: 26px; font-size: calc(11px * var(--k-p-facts, 1)); text-transform: uppercase; }
+/* description: small, wide measure, tight leading */
+.p-head .desc { padding-top: 26px; max-width: 30em; font-size: calc(11px * var(--k-p-desc, 1)); line-height: 1.4; text-wrap: pretty; }
+.p-head .facts { padding-top: 26px; font-size: calc(8px * var(--k-p-facts, 1)); text-transform: uppercase; }
 .facts div {
   display: grid;
   grid-template-columns: 13ch 1fr;
@@ -291,7 +291,7 @@ ol, ul { list-style: none; }
   padding: 7px 0;
   border-bottom: 1px solid var(--line);
 }
-.facts div:first-child { border-top: 1px solid var(--line); }
+.facts div:first-child { padding-top: 0; }  /* no rule on top; first line level with the description */
 .facts dd { color: var(--fg); }
 
 .next {
@@ -410,7 +410,7 @@ a.c-row:hover span:nth-child(2) { color: var(--mute); }
   .grid .tile[style*="span 3"],
   .grid .tile[style*="span 2"] { grid-column: span 2 !important; }
   .p-head { grid-template-columns: 1fr; padding-bottom: 16px; }
-  .p-head .facts { grid-column: auto; }
+  .p-head .facts { grid-column: auto; justify-self: stretch; width: auto; margin-right: 0; }
   .p-head .desc, .p-head .facts { padding-top: 16px; }
   .about-img { grid-column: 1 / -1; position: static; aspect-ratio: 4 / 3; }
   .about-text { grid-column: 1 / -1; padding: 16px 8px 40px; }

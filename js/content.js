@@ -17,7 +17,7 @@ window.SITE = {
   "projects": [
     {
       "slug": "project-01",
-      "title": "Project One",
+      "title": "Arezzo: sempre presente",
       "cat": "Art Direction",
       "year": "2026",
       "colors": [
