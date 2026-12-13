@@ -23,6 +23,7 @@
     .e-rowtools .e-btn[aria-pressed="true"] { background: #0D99FF; }
     .e-btn { padding: 6px 10px; border-radius: 6px; background: rgba(0, 0, 0, .72); color: #fff; font: 12px/1 system-ui, sans-serif; }
     .e-add { grid-column: 1 / -1; padding: 22px; border: 1px dashed var(--mute); border-radius: var(--radius); color: var(--mute); text-align: center; }
+    .e-add-link { margin-top: calc(var(--gap) * -1 + 8px); padding: 14px; }
     .e-more { justify-self: start; color: var(--mute); text-decoration: underline; }
     .e-bar { position: fixed; right: 16px; bottom: 16px; z-index: 10; display: flex; align-items: center; gap: 14px;
              padding: 8px 8px 8px 16px; border-radius: 999px; background: #fff; color: #111;
@@ -138,27 +139,42 @@
     try {
       const urls = [];
       for (const f of files) urls.push(f.type.startsWith('video/') ? await uploadVideo(f, spec) : await processImage(f));
-      const [kind, i, k] = spec.split(':');
-      if (kind === 'cover') S.projects[i].cover = urls[0];
-      else if (kind === 'portrait') S.about.portrait = urls[0];
-      else {
-        const p = S.projects[i], list = p.images;
-        if (kind === 'ins') { // empty slot of row r
-          const layout = freeze(i);
-          list.splice(+k, 0, ...urls);
-          layout[spec.split(':')[3]][1] += urls.length;
-          tidy(p);
-        } else if (kind === 'img' && +k < list.length) { // replace
-          const layout = freeze(i);
-          layout[rowOf(layout, +k)][1] += urls.length - 1;
-          list.splice(+k, 1, ...urls);
-          tidy(p);
-        } else list.push(...urls); // new rows at the end
-      }
-      markDirty(); redraw();
+      place(spec, urls);
     } catch (e) {
       status(e instanceof TypeError ? 'Não enviou: a janela do Terminal foi fechada?' : `Não consegui usar o arquivo: ${e.message}`);
     }
+  }
+
+  /* put files (or links) where spec says */
+  function place(spec, urls) {
+    const [kind, i, k] = spec.split(':');
+    if (kind === 'cover') S.projects[i].cover = urls[0];
+    else if (kind === 'portrait') S.about.portrait = urls[0];
+    else {
+      const p = S.projects[i], list = p.images;
+      if (kind === 'ins') { // empty slot of row r
+        const layout = freeze(i);
+        list.splice(+k, 0, ...urls);
+        layout[spec.split(':')[3]][1] += urls.length;
+        tidy(p);
+      } else if (kind === 'img' && +k < list.length) { // replace
+        const layout = freeze(i);
+        layout[rowOf(layout, +k)][1] += urls.length - 1;
+        list.splice(+k, 1, ...urls);
+        tidy(p);
+      } else list.push(...urls); // new rows at the end
+    }
+    markDirty(); redraw();
+  }
+
+  /* a Vimeo link in place of a file: the page shows its poster, and the
+     player loads on click (see js/main.js) */
+  const VIMEO = /^https?:\/\/(?:www\.|player\.)?vimeo\.com\/(?:video\/)?\d+/i;
+  function addVimeo(spec) {
+    const url = (window.prompt('Cole o link do vídeo no Vimeo (ex.: https://vimeo.com/123456789)') || '').trim();
+    if (!url) return;
+    if (!VIMEO.test(url)) { status('Esse link não parece ser do Vimeo'); return; }
+    place(spec, [url]);
   }
 
   function removeImage(spec) {
@@ -201,10 +217,11 @@
     $$('[data-drop]').forEach((zone) => {
       if (zone.querySelector(':scope > .e-tools')) return;
       const spec = zone.dataset.drop;
-      const filled = !!zone.querySelector(':scope > img, :scope > video');
+      const filled = !!zone.querySelector(':scope > img, :scope > video, :scope > .vimeo');
       const tools = document.createElement('span');
       tools.className = 'e-tools';
       tools.appendChild(button(filled ? 'Trocar' : (spec === 'portrait' ? 'Escolher imagem' : 'Escolher imagem ou vídeo'), 'e-btn', () => pick(spec)));
+      if (/^(img|ins)/.test(spec)) tools.appendChild(button(filled ? 'Trocar por Vimeo' : 'Link do Vimeo', 'e-btn', () => addVimeo(spec)));
       if (filled) tools.appendChild(button('Remover', 'e-btn', () => removeImage(spec)));
       zone.appendChild(tools);
     });
@@ -231,6 +248,8 @@
       const add = button('+ adicionar imagens ou vídeos (clique ou solte aqui)', 'e-add', () => pick(spec));
       add.dataset.addzone = spec;
       grid.after(add);
+      const vim = button('+ adicionar vídeo do Vimeo (colar link)', 'e-add e-add-link', () => addVimeo(spec));
+      add.after(vim);
     }
 
     $$('[data-list]').forEach((ul) => {

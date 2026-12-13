@@ -102,7 +102,43 @@
   }
   const DIMS = new Map(); // src -> [width, height], filled as files load
   let redrawSoon = 0;
-  const isWide = (src) => { const d = DIMS.get(src); return !!d && d[0] > d[1]; };
+  const isWide = (src) => { const d = DIMS.get(src); return d ? d[0] > d[1] : !!vimeoOf(src); };
+
+  /* Vimeo: an image slot may hold a Vimeo link instead of a file. The page
+     shows only the video's poster with a play button; Vimeo's player loads
+     when it is clicked, so the page stays light. */
+  function vimeoOf(src) {
+    const m = String(src || '').match(/^https?:\/\/(?:www\.|player\.)?vimeo\.com\/(?:video\/)?(\d+)(?:\/([0-9a-f]+))?(?:[/?#].*)?$/i);
+    if (!m) return null;
+    const h = m[2] || (String(src).match(/[?&]h=([0-9a-f]+)/i) || [])[1] || '';
+    return { id: m[1], h };
+  }
+  const POSTERS = new Map(); // src -> poster url ('' while loading)
+  function loadVimeo(src) {
+    if (POSTERS.has(src)) return;
+    POSTERS.set(src, '');
+    fetch(`https://vimeo.com/api/oembed.json?width=1920&url=${encodeURIComponent(src)}`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((o) => {
+        POSTERS.set(src, o.thumbnail_url || '');
+        if (o.width && o.height) DIMS.set(src, [o.width, o.height]);
+        if (!redrawSoon) redrawSoon = requestAnimationFrame(() => { redrawSoon = 0; render(); });
+      })
+      .catch(() => {});
+  }
+  const PLAYING = new Set(); // clicked: keep the player through redraws
+  function vimeoPlayer(src, label) {
+    const v = vimeoOf(src);
+    const q = new URLSearchParams({ autoplay: '1', dnt: '1', title: '0', byline: '0', portrait: '0' });
+    if (v.h) q.set('h', v.h);
+    return `<iframe class="vimeo" src="https://player.vimeo.com/video/${v.id}?${q}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="${esc(label)}"></iframe>`;
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('button.vimeo');
+    if (!b) return;
+    PLAYING.add(b.dataset.src);
+    b.outerHTML = vimeoPlayer(b.dataset.src, b.getAttribute('aria-label'));
+  });
 
   function projectRows(p, kinds) {
     const rows = [];
@@ -143,6 +179,12 @@
      Videos play on their own, silent and looping, like a GIF. */
   const isVideo = (src) => /\.(mp4|webm|mov|m4v)$/i.test(String(src));
   function media(p, k = 0, src = '', eager = false) {
+    if (src && vimeoOf(src)) {
+      loadVimeo(src);
+      if (PLAYING.has(src)) return vimeoPlayer(src, `Video — ${p.title}`);
+      const poster = POSTERS.get(src);
+      return `<button type="button" class="vimeo" data-src="${esc(src)}"${poster ? ` style="background-image:url('${esc(poster)}')"` : ''} aria-label="Play video — ${esc(p.title)}"><span class="vimeo-play" aria-hidden="true"></span></button>`;
+    }
     if (src && isVideo(src)) return `<video src="${esc(src)}" autoplay muted loop playsinline preload="metadata" aria-label="${esc(p.title)}"></video>`;
     if (src) return `<img src="${esc(src)}" alt="${esc(p.title)}"${eager ? '' : ' loading="lazy"'}>`;
     const [a, b] = k % 2 ? [p.colors[1], p.colors[0]] : p.colors;

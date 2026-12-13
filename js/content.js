@@ -28,7 +28,7 @@ window.SITE = {
       "role": "design & art direction",
       "deliverables": "renata marques & joão rios",
       "desc": "Gifting is a very important moment of Christmas, and we must not forget that this holiday goes beyond family: it’s also about closeness and friendship, and we want to put that in the spotlight. We designed this visual remembering that 'always being present' has every possible face, and Arezzo loves being there in the moment of giving.",
-      "cover": "assets/project-01/cover-37843b92.jpg",
+      "cover": "assets/project-01/cover-97d6842d.mp4",
       "images": [
         "assets/project-01/img-c3a8bb55.jpg",
         "assets/project-01/img-225eca15.jpg",
@@ -45,7 +45,8 @@ window.SITE = {
         "assets/project-01/img-1f2e273c.jpg",
         "assets/project-01/img-c0fd2b93.jpg",
         "assets/project-01/img-6d1045ca.jpg",
-        "assets/project-01/img-7d4e090d.jpg"
+        "assets/project-01/img-7d4e090d.jpg",
+        "assets/project-01/img-3bb9c38e.jpg"
       ],
       "layout": [
         [
@@ -128,7 +129,7 @@ window.SITE = {
     },
     {
       "slug": "project-04",
-      "title": "Project Four",
+      "title": "Itaipava: Carnaval",
       "cat": "Art Direction",
       "year": "2025",
       "colors": [
@@ -140,7 +141,33 @@ window.SITE = {
       "deliverables": "Campaign, Print, Out of Home",
       "desc": "Placeholder text. A short paragraph about the brief, the idea and the result of this project, in two or three sentences.",
       "cover": "assets/project-04/cover-895e9903.jpg",
-      "images": []
+      "images": [
+        "assets/project-04/img-b4a6d5e8.jpg",
+        "assets/project-04/video-fa0265b4.mp4",
+        "assets/project-04/img-26c95199.jpg"
+      ],
+      "layout": [
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          3
+        ]
+      ]
     },
     {
       "slug": "project-05",
