@@ -24,12 +24,15 @@ window.SITE = {
         "#D7261E",
         "#1A0B09"
       ],
-      "client": "Client Name",
-      "role": "Art Direction",
-      "deliverables": "Campaign, Key Visual, Social",
-      "desc": "Placeholder text. A short paragraph about the brief, the idea and the result of this project, in two or three sentences.",
+      "client": "arezzo",
+      "role": "design & art direction",
+      "deliverables": "renata marques & joão rios",
+      "desc": "Gifting is a very important moment of Christmas, and we must not forget that this holiday goes beyond family: it’s also about closeness and friendship, and we want to put that in the spotlight. We designed this visual remembering that 'always being present' has every possible face, and Arezzo loves being there in the moment of giving.",
       "cover": "assets/project-01/cover-37843b92.jpg",
       "images": [
+        "assets/project-01/img-c3a8bb55.jpg",
+        "assets/project-01/img-225eca15.jpg",
+        "assets/project-01/img-bf7344e1.jpg",
         "assets/project-01/img-96a20e03.jpg",
         "assets/project-01/img-d6da8a3f.jpg",
         "assets/project-01/img-83173c0e.jpg",
@@ -37,8 +40,31 @@ window.SITE = {
         "assets/project-01/img-18845dd4.jpg",
         "assets/project-01/img-cec5131a.jpg"
       ],
-      "cols3": [
-        3
+      "layout": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          3
+        ]
       ]
     },
     {

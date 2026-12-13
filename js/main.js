@@ -81,8 +81,25 @@
      Tile shape: a row whose first file is vertical is cut to 4:5; a row whose
      first file is horizontal takes that file's proportions. Orientation is
      read from each file once it loads; until then a file counts as vertical,
-     and the page redraws when one turns out horizontal. */
-  const PLACEHOLDER_ROWS = ['v', 'v', 'h', 'v', 'v', 'h']; // shown until images are added
+     and the page redraws when one turns out horizontal.
+     A project with no "layout" of its own follows DEFAULT_LAYOUT (the one
+     made for Project One); while editing, its slots not yet filled show as
+     placeholders, in place, ready for a drop. */
+  const DEFAULT_LAYOUT = [[1, 1], [1, 1], [1, 1], [2, 2], [1, 1], [3, 3]];
+  const layoutOf = (p) => p.layout || DEFAULT_LAYOUT;
+  /* orientation of every slot: the images, then (while editing, or while
+     there are no images) the placeholders left in the layout */
+  function slotKinds(p) {
+    const imgs = p.images || [];
+    const kinds = imgs.map((src) => (isWide(src) ? 'h' : 'v'));
+    if (EDIT || !imgs.length) {
+      let k = 0;
+      for (const [cols, count] of layoutOf(p)) {
+        for (let c = 0; c < count; c += 1, k += 1) if (k >= imgs.length) kinds.push(cols === 1 ? 'h' : 'v');
+      }
+    }
+    return kinds;
+  }
   const DIMS = new Map(); // src -> [width, height], filled as files load
   let redrawSoon = 0;
   const isWide = (src) => { const d = DIMS.get(src); return !!d && d[0] > d[1]; };
@@ -90,7 +107,7 @@
   function projectRows(p, kinds) {
     const rows = [];
     let k = 0;
-    for (const [cols, count] of p.layout || []) {
+    for (const [cols, count] of p.layout === null ? [] : layoutOf(p)) {
       if (k >= kinds.length) break;
       const c = Math.max(1, Math.min(count, kinds.length - k));
       rows.push({ cols: Math.max(1, Math.min(3, cols)), start: k, count: c });
@@ -170,12 +187,10 @@
     document.title = `${p.title} — Clio Azevedo`;
 
     const imgs = p.images || [];
-    /* placeholders: a sample sequence until images exist; while editing,
-       one empty row after the images, ready for a drop */
-    const extra = !imgs.length ? PLACEHOLDER_ROWS : EDIT ? ['v', 'v'] : [];
-    const kinds = [...imgs.map((src) => (isWide(src) ? 'h' : 'v')), ...extra];
-    const real = projectRows(p, kinds.slice(0, imgs.length));
-    const rows = [...real, ...projectRows({}, extra).map((r) => ({ ...r, start: r.start + imgs.length }))];
+    const kinds = slotKinds(p);
+    const real = projectRows(p, kinds); // the images and the layout's empty slots
+    const extra = EDIT ? ['v', 'v'] : []; // while editing, one empty row at the end
+    const rows = [...real, ...projectRows({ layout: null }, extra).map((r) => ({ ...r, start: r.start + kinds.length }))];
     const tiles = rows.map(({ cols, start, count }, r) => {
       const first = kinds[start], d = DIMS.get(imgs[start]);
       const ratio = first === 'h' ? (d ? `${d[0]}/${d[1]}` : '16/9') : (cols === 1 && d ? `${d[0]}/${d[1]}` : '4/5');
@@ -200,7 +215,7 @@
           <div><dt class="mute">Client</dt><dd${ed(`projects.${i}.client`)}>${esc(p.client)}</dd></div>
           <div><dt class="mute">Year</dt><dd${ed(`projects.${i}.year`)}>${esc(p.year)}</dd></div>
           <div><dt class="mute">Role</dt><dd${ed(`projects.${i}.role`)}>${esc(p.role)}</dd></div>
-          <div><dt class="mute">Deliverables</dt><dd${ed(`projects.${i}.deliverables`)}>${esc(p.deliverables)}</dd></div>
+          <div><dt class="mute">With</dt><dd${ed(`projects.${i}.deliverables`)}>${esc(p.deliverables)}</dd></div>
         </dl>
       </header>
       <div class="view pgrid"${hook('data-add', `images:${i}`)}>${tiles}</div>
@@ -269,6 +284,6 @@
   if (EDIT) {
     window.__render = render;
     /* the rows of project i as drawn now, for the editor's row buttons */
-    window.__rows = (i) => projectRows(P[i], (P[i].images || []).map((s) => (isWide(s) ? 'h' : 'v')));
+    window.__rows = (i) => projectRows(P[i], slotKinds(P[i]));
   }
 })();

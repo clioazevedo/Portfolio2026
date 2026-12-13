@@ -282,8 +282,8 @@ ol, ul { list-style: none; }
 }
 /* description stays in a narrower measure so it never runs into the
    facts column on its right */
-.p-head .desc { padding-top: 26px; max-width: 30ch; font-size: calc(16px * var(--k-p-desc, 1)); line-height: 1.5; text-wrap: pretty; }
-.p-head .facts { padding-top: 26px; font-size: calc(12px * var(--k-p-facts, 1)); text-transform: uppercase; }
+.p-head .desc { padding-top: 26px; max-width: 30ch; font-size: calc(14px * var(--k-p-desc, 1)); line-height: 1.5; text-wrap: pretty; }
+.p-head .facts { padding-top: 26px; font-size: calc(11px * var(--k-p-facts, 1)); text-transform: uppercase; }
 .facts div {
   display: grid;
   grid-template-columns: 13ch 1fr;
