@@ -17,7 +17,7 @@ window.SITE = {
   "projects": [
     {
       "slug": "project-01",
-      "title": "Arezzo: Sempre Presente",
+      "title": "Arezzo - Sempre Presente",
       "cat": "Art Direction",
       "year": "2026",
       "colors": [
@@ -28,7 +28,7 @@ window.SITE = {
       "role": "design & art direction",
       "deliverables": "renata marques & joão rios",
       "desc": "Gifting is a very important moment of Christmas, and we must not forget that this holiday goes beyond family: it’s also about closeness and friendship, and we want to put that in the spotlight. We designed this visual remembering that 'always being present' has every possible face, and Arezzo loves being there in the moment of giving.",
-      "cover": "assets/project-01/cover-97d6842d.mp4",
+      "cover": "assets/project-01/cover-5fb5da51.jpg",
       "images": [
         "assets/project-01/img-c3a8bb55.jpg",
         "assets/project-01/img-225eca15.jpg",
@@ -97,19 +97,21 @@ window.SITE = {
     },
     {
       "slug": "project-02",
-      "title": "Project Two",
+      "title": "Itaipava Premium - Tardezinha",
       "cat": "Branding",
-      "year": "2026",
+      "year": "2025",
       "colors": [
         "#E8B923",
         "#2A2108"
       ],
-      "client": "Client Name",
-      "role": "Brand Identity",
-      "deliverables": "Logo, Identity System, Guidelines",
+      "client": "ITAIPAVA",
+      "role": "ART DIRECTION",
+      "deliverables": "AMANDA PIROVANI, RENATA cassonato, vini oliveira, marconi filho & lele pereira",
       "desc": "Placeholder text. A short paragraph about the brief, the idea and the result of this project, in two or three sentences.",
-      "cover": "assets/project-02/cover-66df8756.mp4",
-      "images": []
+      "cover": "assets/project-02/cover-e5fe69d0.mp4",
+      "images": [
+        "https://vimeo.com/1082194012"
+      ]
     },
     {
       "slug": "project-03",
@@ -124,18 +126,17 @@ window.SITE = {
       "role": "design, art direction",
       "deliverables": "Renata marques, joão rios",
       "desc": "Placeholder text. A short paragraph about the brief, the idea and the result of this project, in two or three sentences.",
-      "cover": "assets/project-03/cover-2b0bf78f.mp4",
+      "cover": "assets/project-03/cover-eef8dd19.mp4",
       "images": [
-        "https://vimeo.com/1254999903?share=copy&fl=sv&fe=ci",
-        "assets/project-03/img-ec295fa7.jpg",
+        "assets/project-03/img-3b2992a3.gif",
+        "assets/project-03/img-b9e77935.jpg",
         "assets/project-03/img-ffc6b006.jpg",
         "assets/project-03/img-2b3afb04.jpg",
         "assets/project-03/img-64ceb0e7.jpg",
+        "https://vimeo.com/1254999903?share=copy&fl=sv&fe=ci",
+        "assets/project-03/img-74b70124.jpg",
         "assets/project-03/img-5b837197.jpg",
-        "assets/project-03/img-896fe4e2.jpg",
-        "assets/project-03/img-f70b5aff.jpg",
-        "assets/project-03/img-e050193a.jpg",
-        "assets/project-03/img-049e49e0.jpg"
+        "assets/project-03/img-896fe4e2.jpg"
       ],
       "layout": [
         [
@@ -155,16 +156,20 @@ window.SITE = {
           1
         ],
         [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
           2,
           2
         ],
         [
-          3,
-          3
-        ],
-        [
-          3,
-          3
+          1,
+          1
         ]
       ]
     },
@@ -181,7 +186,7 @@ window.SITE = {
       "role": "Art Direction",
       "deliverables": "guilherme aché, vinicius oliveira,pedro carreira, ana scala, daniel tomazini, flávio tarta & pedro batista.",
       "desc": "Placeholder text. A short paragraph about the brief, the idea and the result of this project, in two or three sentences.",
-      "cover": "assets/project-04/cover-895e9903.jpg",
+      "cover": "assets/project-04/cover-4b92a03c.mp4",
       "images": [
         "https://vimeo.com/1254987987?share=copy&fl=sv&fe=ci",
         "assets/project-04/img-b4a6d5e8.jpg",
@@ -230,7 +235,7 @@ window.SITE = {
     },
     {
       "slug": "project-05",
-      "title": "Project Five",
+      "title": "Itaipava - Tardezinha",
       "cat": "Branding",
       "year": "2025",
       "colors": [
@@ -241,12 +246,12 @@ window.SITE = {
       "role": "Brand Identity",
       "deliverables": "Naming, Logo, Packaging",
       "desc": "Placeholder text. A short paragraph about the brief, the idea and the result of this project, in two or three sentences.",
-      "cover": "assets/project-05/cover-27a48f36.mp4",
+      "cover": "assets/project-05/cover-af6f2e98.mp4",
       "images": []
     },
     {
       "slug": "project-06",
-      "title": "Project Six",
+      "title": "Taperebaile - Branding Project",
       "cat": "Art Direction",
       "year": "2024",
       "colors": [
@@ -262,7 +267,7 @@ window.SITE = {
     },
     {
       "slug": "project-07",
-      "title": "Project Seven",
+      "title": "Gaos - Branding Project",
       "cat": "Branding",
       "year": "2024",
       "colors": [
@@ -273,12 +278,12 @@ window.SITE = {
       "role": "Brand Identity",
       "deliverables": "Logo, Stationery, Digital",
       "desc": "Placeholder text. A short paragraph about the brief, the idea and the result of this project, in two or three sentences.",
-      "cover": "assets/project-07/cover-1fa0fa46.jpg",
+      "cover": "assets/project-07/cover-1806aab2.jpg",
       "images": []
     },
     {
       "slug": "project-08",
-      "title": "PURINA - WALK ME HOME",
+      "title": "Purina - Walk Me Home",
       "cat": "Art Direction",
       "year": "2026",
       "colors": [
@@ -289,14 +294,26 @@ window.SITE = {
       "role": "DEISGN, ART DIRECTION",
       "deliverables": "PEDRO CARREIRA, FLÁVIO TARTA & EDUARDO BALLOUSIER",
       "desc": "Placeholder text. A short paragraph about the brief, the idea and the result of this project, in two or three sentences.",
-      "cover": "assets/project-08/cover-953d3ed4.mp4",
+      "cover": "assets/project-08/cover-8d16a45d.mp4",
       "images": [
         "https://vimeo.com/1255002683?share=copy&fl=sv&fe=ci",
-        "assets/project-08/img-672c21c4.jpg",
-        "assets/project-08/img-ca12a911.jpg",
-        "assets/project-08/img-cd404126.jpg",
+        "assets/project-08/video-2a7cf9e0.mov",
         "assets/project-08/img-6292378b.jpg",
-        "assets/project-08/img-1c25a699.jpg"
+        "assets/project-08/img-802d3445.jpg",
+        "assets/project-08/video-71e770e6.mp4",
+        "assets/project-08/img-db28db04.jpg",
+        "assets/project-08/video-43c1f93e.mp4",
+        "assets/project-08/img-146fb49b.jpg",
+        "assets/project-08/img-f5d338a1.jpg",
+        "assets/project-08/video-fe9316f0.mp4",
+        "assets/project-08/img-02f3bc3b.jpg",
+        "assets/project-08/img-96987d70.jpg",
+        "assets/project-08/img-54ee30e3.gif",
+        "assets/project-08/img-174af357.jpg",
+        "assets/project-08/img-c09a5da8.jpg",
+        "assets/project-08/video-0eeeba4e.mp4",
+        "assets/project-08/img-05d8f05b.jpg",
+        "assets/project-08/video-8d16a45d.mp4"
       ],
       "layout": [
         [
@@ -304,8 +321,20 @@ window.SITE = {
           1
         ],
         [
+          1,
+          1
+        ],
+        [
           2,
           2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
         ],
         [
           1,
@@ -320,15 +349,35 @@ window.SITE = {
           1
         ],
         [
-          3,
-          3
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
         ]
       ]
     }
   ],
   "about": {
     "portrait": "",
-    "lead": "Clio Azevedo is a designer and art director based in São Paulo, working across campaigns, editorial and brand identity.",
+    "lead": "Clio Azevedo is a designer and art director based in SP, working across campaigns, editorial and brand identity.",
     "body": "Placeholder text. Use this space for two or three sentences about your approach, how you work with clients and teams, and what you care about in a project.",
     "services": [
       "Art Direction",

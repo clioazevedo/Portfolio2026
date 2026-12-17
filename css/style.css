@@ -2,7 +2,7 @@
    Clio Azevedo — Portfolio
    Home: top bar + 4 equal columns of covers.
    Project pages: the same top bar, then the project across the full width.
-   About, contact: column 1 = fixed info sidebar, columns 2–4 = content.
+   Contact: column 1 = fixed info sidebar, columns 2–4 = content.
 ================================================================== */
 
 /* Pablo Grotesk — TRIAL version, Medium only. Trial fonts are for testing;
@@ -354,6 +354,8 @@ body[data-page="project"] { font-family: var(--f-sans); font-weight: 400; }
 /* ------------------------------------------------------------------
    About
 ------------------------------------------------------------------- */
+/* no sidebar: the page uses the home's 4 columns, portrait in 1, text in 2–3 */
+[data-page="about"] .main { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .about-img { grid-column: span 1; aspect-ratio: 3 / 4; position: sticky; top: var(--pad); }
 .about-text { grid-column: span 2; padding: 16px 14px 60px 8px; }
 .lead {
