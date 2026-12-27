@@ -30,9 +30,9 @@ window.SITE = {
       "desc": "Gifting is a very important moment  of Christmas, and we must not forget that this holiday goes beyond family: it’s also about closeness and friendship, and we want to put that in the spotlight. We designed this visual remembering that 'always being present' has every possible face, and Arezzo loves being there in the moment of giving.",
       "cover": "assets/project-01/cover-5fb5da51.jpg",
       "images": [
-        "assets/project-01/img-c3a8bb55.jpg",
-        "assets/project-01/img-225eca15.jpg",
-        "assets/project-01/img-a9f7ce41.jpg",
+        "assets/project-01/img-7c71145f.jpg",
+        "assets/project-01/img-98bd4e91.jpg",
+        "assets/project-01/img-a331320f.jpg",
         "assets/project-01/img-fd61e497.jpg",
         "assets/project-01/img-d6da8a3f.jpg",
         "assets/project-01/video-1c9f923f.mp4",
@@ -46,6 +46,7 @@ window.SITE = {
         "assets/project-01/img-c0fd2b93.jpg",
         "assets/project-01/img-6d1045ca.jpg",
         "assets/project-01/img-7d4e090d.jpg",
+        "assets/project-01/img-04550c8e.jpg",
         "assets/project-01/img-3bb9c38e.jpg"
       ],
       "layout": [
@@ -92,6 +93,14 @@ window.SITE = {
         [
           2,
           2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
         ]
       ]
     },
@@ -335,7 +344,7 @@ window.SITE = {
     },
     {
       "slug": "project-07",
-      "title": "Gaos - Branding Project",
+      "title": "TNT - o sabor de ser o máximo",
       "cat": "Branding",
       "year": "2024",
       "colors": [
