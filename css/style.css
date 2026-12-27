@@ -125,6 +125,12 @@ ol, ul { list-style: none; }
 
 .top .brand, .top .nav a { font-size: var(--fs-bar); line-height: 1.2; letter-spacing: -.02em; }
 
+/* home: while one cover is under the mouse, the others lose their colour */
+@media (hover: hover) {
+  .masonry .tile { transition: opacity .35s var(--ease), filter .35s var(--ease); }
+  .masonry:has(.tile:hover, .tile:focus-visible) .tile:not(:hover, :focus-visible) { filter: grayscale(1); opacity: .5; }
+}
+
 /* ------------------------------------------------------------------
    Column 1 — sidebar
 ------------------------------------------------------------------- */

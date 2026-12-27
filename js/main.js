@@ -178,16 +178,17 @@
   }
 
   /* image or video if `src` is set, otherwise a colour placeholder.
-     Videos play on their own, silent and looping, like a GIF. */
+     Videos play on their own, silent and looping, like a GIF; with `still`
+     they wait on their first frame (home covers, see playOnHover). */
   const isVideo = (src) => /\.(mp4|webm|mov|m4v)$/i.test(String(src));
-  function media(p, k = 0, src = '', eager = false) {
+  function media(p, k = 0, src = '', eager = false, still = false) {
     if (src && vimeoOf(src)) {
       loadVimeo(src);
       if (PLAYING.has(src)) return vimeoPlayer(src, `Video — ${p.title}`);
       const poster = POSTERS.get(src);
       return `<button type="button" class="vimeo" data-src="${esc(src)}"${poster ? ` style="background-image:url('${esc(poster)}')"` : ''} aria-label="Play video — ${esc(p.title)}"><span class="vimeo-play" aria-hidden="true"></span></button>`;
     }
-    if (src && isVideo(src)) return `<video src="${esc(src)}" autoplay muted loop playsinline preload="metadata" aria-label="${esc(p.title)}"></video>`;
+    if (src && isVideo(src)) return `<video src="${esc(src)}" ${still ? 'preload="auto"' : 'autoplay preload="metadata"'} muted loop playsinline aria-label="${esc(p.title)}"></video>`;
     if (src) return `<img src="${esc(src)}" alt="${esc(p.title)}"${eager ? '' : ' loading="lazy"'}>`;
     const [a, b] = k % 2 ? [p.colors[1], p.colors[0]] : p.colors;
     return `<div class="ph" style="--a:${a};--b:${b};--r:${(160 + k * 47) % 360}deg" role="img" aria-label="Placeholder image — ${esc(p.title)}"><span>Placeholder ${k + 1}</span></div>`;
@@ -202,6 +203,27 @@
   const homeCols = () => (MQ[0].matches ? 1 : MQ[1].matches ? 2 : 4);
   let homeBound = false;
 
+  /* With a mouse, a video cover plays only while the pointer (or keyboard focus)
+     is on it, then goes back to its first frame. Touch screens have no hover: there the
+     covers play on their own. */
+  const HOVER = window.matchMedia('(hover: hover)');
+  function playOnHover(grid) {
+    const on = (e) => {
+      const tile = HOVER.matches && e.target.closest('.tile');
+      const v = tile && !tile.contains(e.relatedTarget) && $('video', tile);
+      if (v) v.play().catch(() => { /* interrupted by a quick pause */ });
+    };
+    const off = (e) => {
+      const tile = HOVER.matches && e.target.closest('.tile');
+      const v = tile && !tile.contains(e.relatedTarget) && $('video', tile);
+      if (v) { v.pause(); v.currentTime = 0; }
+    };
+    grid.addEventListener('mouseover', on);
+    grid.addEventListener('mouseout', off);
+    grid.addEventListener('focusin', on);
+    grid.addEventListener('focusout', off);
+  }
+
   function home() {
     const cols = Array.from({ length: homeCols() }, () => ({ h: 0, html: '' }));
     P.forEach((p, i) => {
@@ -211,14 +233,15 @@
       col.h += h / w;
       col.html += `
       <a class="tile" href="project.html?p=${encodeURIComponent(p.slug)}" style="aspect-ratio:${ratio}"${hook('data-drop', `cover:${i}`)}>
-        ${media(p, 0, p.cover)}
-        <span class="cap"><span>${p.n} — ${esc(p.title)}</span><span>${esc(p.year)}</span></span>
+        ${media(p, 0, p.cover, false, HOVER.matches)}
+        <span class="cap"><span>${esc(p.title)}</span><span>${esc(p.year)}</span></span>
       </a>`;
     });
     $('#grid').innerHTML = cols.map((c) => `<div class="m-col">${c.html}</div>`).join('');
 
     if (!homeBound) { // redraw when the number of columns changes
       homeBound = true;
+      playOnHover($('#grid'));
       MQ.forEach((m) => (m.addEventListener ? m.addEventListener('change', render) : m.addListener(render)));
     }
   }

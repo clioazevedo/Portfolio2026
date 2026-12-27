@@ -28,7 +28,7 @@ window.SITE = {
       "role": "design & art direction",
       "deliverables": "renata marques & joão rios",
       "desc": "Gifting is a very important moment  of Christmas, and we must not forget that this holiday goes beyond family: it’s also about closeness and friendship, and we want to put that in the spotlight. We designed this visual remembering that 'always being present' has every possible face, and Arezzo loves being there in the moment of giving.",
-      "cover": "assets/project-01/cover-5fb5da51.jpg",
+      "cover": "assets/project-01/cover-a5886362.mp4",
       "images": [
         "assets/project-01/img-7c71145f.jpg",
         "assets/project-01/img-98bd4e91.jpg",
@@ -203,7 +203,7 @@ window.SITE = {
       "role": "design, art direction",
       "deliverables": "Renata marques, joão rios",
       "desc": "Placeholder text. A short paragraph about the brief, the idea and the result of this project, in two or three sentences.",
-      "cover": "assets/project-03/cover-cb32cd50.mp4",
+      "cover": "assets/project-03/cover-e4a90cea.mp4",
       "images": [
         "assets/project-03/img-3b2992a3.gif",
         "assets/project-03/img-b9e77935.jpg",
@@ -323,7 +323,7 @@ window.SITE = {
       "role": "DESIGN, MOTION",
       "deliverables": "RENATA MARQUES & JOÃO RIOS",
       "desc": "Young, colorful, and unafraid to be bold. To capture the Gen Z energy of Matrix, L'Oréal's coolest sub-brand, we embraced an unconventional photographic direction. We steered clear of traditional beauty clichés with unexpected angles, vibrant colors, and plenty of attitude, keeping hair front and center and true to the brand's identity: free, expressive, and full of personality.",
-      "cover": "assets/project-05/cover-af6f2e98.mp4",
+      "cover": "assets/project-05/cover-ccf56de0.mp4",
       "images": []
     },
     {
