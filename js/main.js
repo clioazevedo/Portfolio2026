@@ -49,7 +49,7 @@
   function renderTop() {
     $('#top').innerHTML = `
       <a class="brand" href="index.html" aria-label="Clio Azevedo — home">Clio Azevedo</a>
-      <nav class="nav" aria-label="Main"><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+      <nav class="nav" aria-label="Main"><a href="about.html">About</a></nav>
       <div class="meta mono">${themeSwitch()}</div>`;
     bindTheme();
   }
@@ -279,19 +279,18 @@
       <div class="about-img tile"${hook('data-drop', 'portrait')}>${portrait}</div>
       <section class="about-text">
         <p class="mono mute">About</p>
-        <p class="lead"${ed('about.lead')}>${esc(a.lead)}</p>
-        <p class="body"${ed('about.body')}>${esc(a.body)}</p>
+        <p class="lead"${ed('about.lead')}${hook('data-multi', '')}>${esc(a.lead)}</p>
+        <p class="body"${ed('about.body')}${hook('data-multi', '')}>${esc(a.body)}</p>
         <div class="details">
-          <details open><summary class="mono">Services</summary><ul class="panel mono"${hook('data-list', 'services')}>${li('services')}</ul></details>
-          <details><summary class="mono">Selected Clients</summary><ul class="panel mono"${hook('data-list', 'clients')}>${li('clients')}</ul></details>
-          <details><summary class="mono">Recognition</summary><ul class="panel mono"${hook('data-list', 'recognition')}>
+          <div class="group"><p class="g-title mono">Experience</p><ul class="panel mono"${hook('data-list', 'services')}>${li('services')}</ul></div>
+          <div class="group"><p class="g-title mono">Recognition</p><ul class="panel mono"${hook('data-list', 'recognition')}>
             ${a.recognition.map((r, i) => `<li><span${ed(`about.recognition.${i}.name`)}>${esc(r.name)}</span><span${ed(`about.recognition.${i}.year`)}>${esc(r.year)}</span></li>`).join('')}
-          </ul></details>
-          <details><summary class="mono">Contact</summary><ul class="panel mono">
+          </ul></div>
+          <div class="group"><p class="g-title mono">Contact</p><ul class="panel mono">
             <li><a href="mailto:${esc(L.email)}">${esc(L.email)}</a></li>
             <li><a href="${esc(L.linkedin)}" rel="noopener" target="_blank">LinkedIn ↗</a></li>
-            <li><a href="${esc(L.instagram)}" rel="noopener" target="_blank">Instagram ↗</a></li>
-          </ul></details>
+            ${S.profile.instagram ? `<li><a href="${esc(L.instagram)}" rel="noopener" target="_blank">Instagram ↗</a></li>` : ''}
+          </ul></div>
         </div>
       </section>`;
   }
@@ -305,7 +304,7 @@
         <a class="big" href="mailto:${esc(L.email)}"${ed('profile.email')}>${esc(L.email)}</a>
         <div class="c-rows mono">
           <a class="c-row" href="${esc(L.linkedin)}" rel="noopener" target="_blank"><span class="mute">LinkedIn</span><span><span${ed('profile.linkedin')}${hook('data-short')}>${esc(pretty(S.profile.linkedin, 'linkedin.com/in/…'))}</span> ↗</span></a>
-          <a class="c-row" href="${esc(L.instagram)}" rel="noopener" target="_blank"><span class="mute">Instagram</span><span><span${ed('profile.instagram')}${hook('data-short')}>${esc(pretty(S.profile.instagram, '@…'))}</span> ↗</span></a>
+          ${S.profile.instagram ? `<a class="c-row" href="${esc(L.instagram)}" rel="noopener" target="_blank"><span class="mute">Instagram</span><span><span${ed('profile.instagram')}${hook('data-short')}>${esc(pretty(S.profile.instagram, '@…'))}</span> ↗</span></a>` : ''}
           <div class="c-row"><span class="mute">Based in</span><span${ed('contact.location')}>${esc(c.location)}</span></div>
           <div class="c-row"><span class="mute">Availability</span><span${ed('contact.availability')}>${esc(c.availability)}</span></div>
         </div>

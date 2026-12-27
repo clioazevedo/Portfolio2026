@@ -5,11 +5,11 @@
    Contact: column 1 = fixed info sidebar, columns 2–4 = content.
 ================================================================== */
 
-/* Pablo Grotesk — TRIAL version, Medium only. Trial fonts are for testing;
-   buy the licence before publishing the site. */
+/* Pablo Grotesk Medium — licensed file from Blaze Type. The licence does not allow
+   sharing the font file, so it is kept out of git (see .gitignore). */
 @font-face {
   font-family: 'Pablo Grotesk';
-  src: url('../Fontes/PabloGroteskTrial-Medium.otf') format('opentype');
+  src: url('../Fontes/pablogrotesk-medium.woff2') format('woff2');
   font-weight: 500;
   font-style: normal;
   font-display: swap;
@@ -67,7 +67,7 @@ ol, ul { list-style: none; }
 
 .mono {
   font-family: var(--f-cond);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.5;
   letter-spacing: 0;
   text-transform: lowercase;
@@ -120,7 +120,7 @@ ol, ul { list-style: none; }
 }
 .m-col { display: grid; gap: var(--gap); align-content: start; min-width: 0; }
 
-.top .meta { font-size: calc(16px * var(--k-meta, 1)); line-height: 1.4; }
+.top .meta { font-size: calc(18px * var(--k-meta, 1)); line-height: 1.4; }
 
 /* ------------------------------------------------------------------
    Column 1 — sidebar
@@ -137,7 +137,7 @@ ol, ul { list-style: none; }
   display: block;
   font-family: var(--f-cond);
   font-weight: var(--w-cond);
-  font-size: calc(16px * var(--k-brand, 1));
+  font-size: calc(18px * var(--k-brand, 1));
   line-height: 1.4;
   letter-spacing: -.02em;
   text-transform: lowercase;
@@ -146,7 +146,7 @@ ol, ul { list-style: none; }
   margin-top: 18px;
   max-width: 24ch;
   font-family: var(--f-cond);
-  font-size: calc(12px * var(--k-tagline, 1));
+  font-size: calc(14px * var(--k-tagline, 1));
   line-height: 1.5;
   letter-spacing: 0;
   color: var(--mute);
@@ -155,7 +155,7 @@ ol, ul { list-style: none; }
 .seg { display: flex; gap: 14px; }
 .seg button {
   font-family: var(--f-cond);
-  font-size: 12px;
+  font-size: 14px;
   letter-spacing: 0;
   text-transform: lowercase;
   color: var(--mute);
@@ -172,7 +172,7 @@ ol, ul { list-style: none; }
   width: max-content;
   font-family: var(--f-cond);
   font-weight: var(--w-cond);
-  font-size: calc(16px * var(--k-nav, 1));
+  font-size: calc(18px * var(--k-nav, 1));
   line-height: 1.5;
   letter-spacing: -.02em;
   text-transform: lowercase;
@@ -182,7 +182,7 @@ ol, ul { list-style: none; }
 .nav a:hover,
 .nav a[aria-current="page"] { color: var(--fg); }
 
-.meta { margin-top: 26px; display: grid; gap: 10px; font-size: calc(12px * var(--k-meta, 1)); }
+.meta { margin-top: 26px; display: grid; gap: 10px; font-size: calc(14px * var(--k-meta, 1)); }
 .fine { display: flex; gap: 14px; color: var(--mute); }
 
 /* ------------------------------------------------------------------
@@ -258,7 +258,7 @@ button.vimeo:focus-visible .vimeo-play { transform: scale(1.08); background: rgb
   gap: 16px;
   padding: 44px 14px 12px;
   font-family: var(--f-cond);
-  font-size: calc(14px * var(--k-cap, 1));
+  font-size: calc(16px * var(--k-cap, 1));
   letter-spacing: -.02em;
   text-transform: lowercase;
   color: #fff;
@@ -301,19 +301,20 @@ button.vimeo:focus-visible .vimeo-play { transform: scale(1.08); background: rgb
   padding: 0 0 28px;
 }
 /* facts: one column wide, pulled in from the right edge */
-.p-head .facts { grid-column: 3 / span 2; justify-self: end; width: calc((100% - var(--gap)) / 2); margin-right: 15%; }
+.p-head .facts { grid-column: 3 / span 2; grid-row: 1; justify-self: end; width: calc((100% - var(--gap)) / 2); margin-right: 15%; }
 .p-head h1 {
   margin-top: 8px;
   font-family: var(--f-cond);
   font-weight: var(--w-cond);
-  font-size: calc(16px * var(--k-p-title, 1));
+  font-size: calc(19px * var(--k-p-title, 1));
   line-height: 1.4;
   letter-spacing: -.02em;
   text-transform: lowercase;
 }
-/* description: small, wide measure, tight leading */
-.p-head .desc { padding-top: 26px; max-width: 30em; font-size: calc(11px * var(--k-p-desc, 1)); line-height: 1.4; text-wrap: pretty; }
-.p-head .facts { padding-top: 26px; font-size: calc(8px * var(--k-p-facts, 1)); text-transform: uppercase; }
+/* description: about 10 words per line. The width follows the text size, not the column,
+   and may run into column 3; 40vw keeps it clear of the facts */
+.p-head .desc { grid-column: 2 / span 2; grid-row: 1; padding-top: 24px; max-width: min(27em, 40vw); font-size: calc(16px * var(--k-p-desc, 1)); line-height: 1.4; text-wrap: pretty; }
+.p-head .facts { padding-top: 26px; font-size: calc(10px * var(--k-p-facts, 1)); text-transform: uppercase; }
 .facts div {
   display: grid;
   grid-template-columns: 13ch 1fr;
@@ -337,7 +338,7 @@ button.vimeo:focus-visible .vimeo-play { transform: scale(1.08); background: rgb
 .next strong {
   font-family: var(--f-cond);
   font-weight: var(--w-cond);
-  font-size: calc(16px * var(--k-next, 1));
+  font-size: calc(18px * var(--k-next, 1));
   line-height: 1.4;
   letter-spacing: -.02em;
   text-transform: lowercase;
@@ -348,47 +349,32 @@ button.vimeo:focus-visible .vimeo-play { transform: scale(1.08); background: rgb
    DM Mono for details (the rest of the site is all Pablo Grotesk) */
 body[data-page="project"] { font-family: var(--f-sans); font-weight: 400; }
 [data-page="project"] .mono { font-family: var(--f-mono); letter-spacing: .06em; }
-[data-page="project"] .cap { font-family: var(--f-mono); font-size: calc(12px * var(--k-cap, 1)); letter-spacing: .06em; }
+[data-page="project"] .cap { font-family: var(--f-mono); font-size: calc(14px * var(--k-cap, 1)); letter-spacing: .06em; }
 [data-page="project"] .ph span { font: 400 11px/1 var(--f-mono); letter-spacing: .08em; }
 
 /* ------------------------------------------------------------------
    About
 ------------------------------------------------------------------- */
-/* no sidebar: the page uses the home's 4 columns, portrait in 1, text in 2–3 */
+/* no sidebar: the page uses the home's 4 columns, portrait in 1–2, text in 3–4 */
 [data-page="about"] .main { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.about-img { grid-column: span 1; aspect-ratio: 3 / 4; position: sticky; top: var(--pad); }
+/* 3:4, but never taller than the screen under the top bar, so it fits when the page opens */
+.about-img { grid-column: span 2; aspect-ratio: 3 / 4; max-height: calc(100svh - 96px); align-self: start; position: sticky; top: var(--pad); }
 .about-text { grid-column: span 2; padding: 16px 14px 60px 8px; }
 .lead {
   margin-top: 8px;
   max-width: 24em;
-  font-size: calc(clamp(22px, 2.3vw, 34px) * var(--k-about-lead, 1));
+  font-size: calc(clamp(22px, 2.2vw, 33px) * var(--k-about-lead, 1));
   line-height: 1.15;
   letter-spacing: -.015em;
+  text-wrap: balance;
 }
-.body { margin-top: 24px; max-width: 46ch; color: var(--mute); font-size: calc(15px * var(--k-about-body, 1)); }
+.body { margin-top: 24px; max-width: 46ch; color: var(--mute); font-size: calc(16px * var(--k-about-body, 1)); text-wrap: pretty; }
+/* line breaks typed in the text are kept; an empty line makes the space between paragraphs */
+.lead, .body { white-space: pre-line; }
 .details { margin-top: 56px; border-top: 1px solid var(--line); }
-.details details { border-bottom: 1px solid var(--line); }
-.details .mono { font-size: calc(12px * var(--k-about-lists, 1)); }
-.details summary {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 11px 0;
-  cursor: pointer;
-  list-style: none;
-}
-.details summary::-webkit-details-marker { display: none; }
-.details summary::after {
-  content: '+';
-  display: grid;
-  place-items: center;
-  width: 20px; height: 20px;
-  border: 1px solid var(--fg);
-  border-radius: 50%;
-  font: 500 14px/1 var(--f-cond);
-  transition: transform .3s var(--ease);
-}
-.details details[open] summary::after { content: '–'; }
+.details .group { border-bottom: 1px solid var(--line); }
+.details .mono { font-size: calc(14px * var(--k-about-lists, 1)); }
+.details .g-title { padding: 11px 0; }
 .details .panel { padding: 4px 0 22px; display: grid; gap: 4px; color: var(--mute); }
 .details .panel li { display: flex; justify-content: space-between; gap: 16px; }
 
@@ -401,14 +387,14 @@ body[data-page="project"] { font-family: var(--f-sans); font-weight: 400; }
   margin-top: 8px;
   font-family: var(--f-cond);
   font-weight: var(--w-cond);
-  font-size: calc(16px * var(--k-contact-email, 1));
+  font-size: calc(19px * var(--k-contact-email, 1));
   line-height: 1.4;
   letter-spacing: -.03em;
   text-transform: lowercase;
   overflow-wrap: anywhere;
 }
 .contact .big:hover { color: var(--mute); }
-.c-rows { margin-top: 64px; border-top: 1px solid var(--line); font-size: calc(12px * var(--k-contact-rows, 1)); }
+.c-rows { margin-top: 64px; border-top: 1px solid var(--line); font-size: calc(14px * var(--k-contact-rows, 1)); }
 .c-row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -430,21 +416,21 @@ a.c-row:hover span:nth-child(2) { color: var(--mute); }
     height: auto;
     padding: 12px 8px 20px;
   }
-  .brand { font-size: calc(16px * var(--k-brand, 1)); }
+  .brand { font-size: calc(18px * var(--k-brand, 1)); }
   .tagline { margin-top: 12px; }
   .nav { margin-top: 28px; display: flex; gap: 20px; }
-  .nav a { font-size: calc(16px * var(--k-nav, 1)); }
+  .nav a { font-size: calc(18px * var(--k-nav, 1)); }
   .meta { margin-top: 20px; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid .tile:not([style*="aspect-ratio"]) { aspect-ratio: 4 / 5; }
   .masonry { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .p-head .desc { max-width: 46ch; }
+  .p-head .desc { grid-column: auto; grid-row: auto; max-width: 27em; font-size: calc(clamp(13px, 3.6vw, 16px) * var(--k-p-desc, 1)); }
   .grid .tile[style*="span 3"],
   .grid .tile[style*="span 2"] { grid-column: span 2 !important; }
   .p-head { grid-template-columns: 1fr; padding-bottom: 16px; }
-  .p-head .facts { grid-column: auto; justify-self: stretch; width: auto; margin-right: 0; }
+  .p-head .facts { grid-column: auto; grid-row: auto; justify-self: stretch; width: auto; margin-right: 0; }
   .p-head .desc, .p-head .facts { padding-top: 16px; }
-  .about-img { grid-column: 1 / -1; position: static; aspect-ratio: 4 / 3; }
+  .about-img { grid-column: 1 / -1; position: relative; top: 0; aspect-ratio: 4 / 3; }
   .about-text { grid-column: 1 / -1; padding: 16px 8px 40px; }
   .c-row { grid-template-columns: 1fr 2fr; }
   .c-row span:nth-child(2) { grid-column: auto; }

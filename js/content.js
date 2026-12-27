@@ -10,9 +10,9 @@
 window.SITE = {
   "profile": {
     "tagline": "Designer & Art Director based in São Paulo",
-    "linkedin": "#",
-    "instagram": "#",
-    "email": "hello@clioazevedo.com"
+    "linkedin": "https://www.linkedin.com/in/clioazevedo/",
+    "instagram": "",
+    "email": "clio.ltda@gmail.com"
   },
   "projects": [
     {
@@ -27,7 +27,7 @@ window.SITE = {
       "client": "arezzo",
       "role": "design & art direction",
       "deliverables": "renata marques & joão rios",
-      "desc": "Gifting is a very important moment of Christmas, and we must not forget that this holiday goes beyond family: it’s also about closeness and friendship, and we want to put that in the spotlight. We designed this visual remembering that 'always being present' has every possible face, and Arezzo loves being there in the moment of giving.",
+      "desc": "Gifting is a very important moment  of Christmas, and we must not forget that this holiday goes beyond family: it’s also about closeness and friendship, and we want to put that in the spotlight. We designed this visual remembering that 'always being present' has every possible face, and Arezzo loves being there in the moment of giving.",
       "cover": "assets/project-01/cover-5fb5da51.jpg",
       "images": [
         "assets/project-01/img-c3a8bb55.jpg",
@@ -106,11 +106,79 @@ window.SITE = {
       ],
       "client": "ITAIPAVA",
       "role": "ART DIRECTION",
-      "deliverables": "AMANDA PIROVANI, RENATA cassonato, vini oliveira, marconi filho & lele pereira",
+      "deliverables": "VINI OLIVEIRA, MARCONI FILHO,          LELE PEREIRA, AMANDA PIROVANI            & RENATA cassonato",
       "desc": "Placeholder text. A short paragraph about the brief, the idea and the result of this project, in two or three sentences.",
       "cover": "assets/project-02/cover-e5fe69d0.mp4",
       "images": [
-        "https://vimeo.com/1082194012"
+        "assets/project-02/img-d280836f.jpg",
+        "https://vimeo.com/1082194012",
+        "assets/project-02/img-d280836f.jpg",
+        "assets/project-02/img-d5c98995.jpg",
+        "assets/project-02/img-df68469a.jpg",
+        "assets/project-02/img-3f9488ec.gif",
+        "assets/project-02/img-19e292fa.gif",
+        "assets/project-02/img-4e48359f.gif",
+        "assets/project-02/video-929d6150.mp4",
+        "assets/project-02/img-35c83215.jpg",
+        "assets/project-02/img-5fc9bad8.jpg",
+        "assets/project-02/img-3460082b.jpg",
+        "assets/project-02/img-90bdaf75.gif",
+        "assets/project-02/img-832bd62b.gif",
+        "assets/project-02/img-bbf64952.gif",
+        "assets/project-02/video-27a48f36.mp4",
+        "assets/project-02/img-c7b5a343.jpg",
+        "assets/project-02/img-faaf1110.jpg",
+        "assets/project-02/img-03b6ee74.jpg"
+      ],
+      "layout": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
       ]
     },
     {
@@ -126,7 +194,7 @@ window.SITE = {
       "role": "design, art direction",
       "deliverables": "Renata marques, joão rios",
       "desc": "Placeholder text. A short paragraph about the brief, the idea and the result of this project, in two or three sentences.",
-      "cover": "assets/project-03/cover-eef8dd19.mp4",
+      "cover": "assets/project-03/cover-cb32cd50.mp4",
       "images": [
         "assets/project-03/img-3b2992a3.gif",
         "assets/project-03/img-b9e77935.jpg",
@@ -235,17 +303,17 @@ window.SITE = {
     },
     {
       "slug": "project-05",
-      "title": "Itaipava - Tardezinha",
+      "title": "matrix - the pro era of your hair",
       "cat": "Branding",
-      "year": "2025",
+      "year": "2026",
       "colors": [
         "#1F6B4F",
         "#07150F"
       ],
-      "client": "Client Name",
-      "role": "Brand Identity",
-      "deliverables": "Naming, Logo, Packaging",
-      "desc": "Placeholder text. A short paragraph about the brief, the idea and the result of this project, in two or three sentences.",
+      "client": "MATRIX",
+      "role": "DESIGN, MOTION",
+      "deliverables": "RENATA MARQUES & JOÃO RIOS",
+      "desc": "Young, colorful, and unafraid to be bold. To capture the Gen Z energy of Matrix, L'Oréal's coolest sub-brand, we embraced an unconventional photographic direction. We steered clear of traditional beauty clichés with unexpected angles, vibrant colors, and plenty of attitude, keeping hair front and center and true to the brand's identity: free, expressive, and full of personality.",
       "cover": "assets/project-05/cover-af6f2e98.mp4",
       "images": []
     },
@@ -291,9 +359,9 @@ window.SITE = {
         "#141413"
       ],
       "client": "PURINA",
-      "role": "DEISGN, ART DIRECTION",
-      "deliverables": "PEDRO CARREIRA, FLÁVIO TARTA & EDUARDO BALLOUSIER",
-      "desc": "Placeholder text. A short paragraph about the brief, the idea and the result of this project, in two or three sentences.",
+      "role": "DESIGN, ART DIRECTION",
+      "deliverables": "PEDRO CARREIRA, FLÁVIO TARTA & EDUARDO BALLOUSIER & vini oliveira",
+      "desc": "Nothing grabs attention on the street quite like a pack of dogs walking together with a dog walker. And did you know that one of the biggest challenges shelters face when trying to find homes for their animals is simply lack of visibility? Exactly. That’s why we decided to combine the best of both worlds and connect shelter dogs with dog walkers, then we just let the magic happen.",
       "cover": "assets/project-08/cover-8d16a45d.mp4",
       "images": [
         "https://vimeo.com/1255002683?share=copy&fl=sv&fe=ci",
@@ -376,24 +444,25 @@ window.SITE = {
     }
   ],
   "about": {
-    "portrait": "",
-    "lead": "Clio Azevedo is a designer and art director based in SP, working across campaigns, editorial and brand identity.",
-    "body": "Placeholder text. Use this space for two or three sentences about your approach, how you work with clients and teams, and what you care about in a project.",
+    "portrait": "assets/about/portrait-ad72f564.gif",
+    "lead": "I’m Clio, a Brazilian graphic designer based in São Paulo, with a background in advertising and art direction.",
+    "body": "My relationship with design began somewhere between ’90s pop culture and my grandmother’s handwriting.\n\nGrowing up in Belém, I spent my childhood drawing, playing video games and watching TV, while quietly absorbing my parent's shared love of calligraphy and all things handmade.\n\nToday, I’m particularly fascinated by typography and visual identities, and their ability to give shape to things that once existed only in someone’s imagination.\n\nMy process usually starts with research, a handful of keywords and an initial concept. From there, I move back and forth between ideas and visual exploration, with an eye for subtle details and a touch of visual wit.\n\nAlong the way, I’ve had the opportunity to work with brands such as Lancôme, Shell, Kenvue, Listerine, Dove, Bosch, Banco do Brasil and Grupo Petrópolis.",
     "services": [
-      "Art Direction",
-      "Brand Identity",
-      "Campaigns",
-      "Editorial Design"
+      "WMccann - 2024 > Currently",
+      "Iris worldwide - 2024 - 2025",
+      "u-studio - 2024",
+      "Wunderman thompson - 2021 - 2024",
+      "café royal - 2020 - 2021"
     ],
     "clients": [
-      "Client One",
+      "Listerine",
       "Client Two",
       "Client Three",
       "Client Four"
     ],
     "recognition": [
       {
-        "name": "Award or feature name",
+        "name": "Cannes future lions 2019 - shortlisted",
         "year": "2025"
       },
       {

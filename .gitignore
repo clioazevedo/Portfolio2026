@@ -1,2 +1,4 @@
 .DS_Store
 .backups/
+# licensed font files: not to be shared in the public repo
+Fontes/pablogrotesk-*

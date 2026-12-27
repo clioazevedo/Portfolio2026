@@ -272,12 +272,31 @@
   document.addEventListener('input', (e) => {
     const el = e.target.closest('[data-edit]');
     if (!el) return;
-    setAt(el.dataset.edit, el.textContent.replace(/\s+/g, ' '));
+    const t = el.textContent;
+    // multi-line fields (About texts) keep line breaks; one empty line at most between paragraphs
+    setAt(el.dataset.edit, el.hasAttribute('data-multi')
+      ? t.replace(/[^\S\n]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{3,}/g, '\n\n')
+      : t.replace(/\s+/g, ' '));
     markDirty();
   });
   document.addEventListener('keydown', (e) => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's') { e.preventDefault(); save(); return; }
     const el = e.target.closest && e.target.closest('[data-edit]');
+    if (el && e.key === 'Enter' && el.hasAttribute('data-multi')) {
+      // Enter breaks the line; press it twice for space between paragraphs
+      e.preventDefault();
+      const sel = getSelection();
+      if (!sel.rangeCount) return;
+      const r = sel.getRangeAt(0);
+      r.deleteContents();
+      const nl = document.createTextNode('\n');
+      r.insertNode(nl);
+      r.setStartAfter(nl); r.collapse(true);
+      sel.removeAllRanges(); sel.addRange(r);
+      el.normalize();
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+      return;
+    }
     if (el && (e.key === 'Enter' || e.key === 'Escape')) { e.preventDefault(); el.blur(); }
   });
   /* links show a short form; while editing, show the full value */
