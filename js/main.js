@@ -32,17 +32,19 @@
   /* light / dark: set on <html data-theme>, remembered in this browser */
   const theme = () => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
 
+  /* one switch with a moon and a sun; the knob's side comes from data-theme, in CSS */
   const themeSwitch = () => `
-        <div class="seg" role="group" aria-label="Theme">
-          <button type="button" data-theme-set="dark" aria-pressed="${theme() === 'dark'}">dark</button>
-          <button type="button" data-theme-set="light" aria-pressed="${theme() === 'light'}">light</button>
-        </div>`;
+        <button class="switch" type="button" role="switch" aria-label="Light theme" aria-checked="${theme() === 'light'}">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14.5A9.5 9.5 0 0 1 9.5 3a9.5 9.5 0 1 0 11.5 11.5Z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/></svg>
+        </button>`;
   function bindTheme() {
-    $$('[data-theme-set]').forEach((b) => { b.onclick = () => {
-      document.documentElement.dataset.theme = b.dataset.themeSet;
-      try { localStorage.setItem('theme', b.dataset.themeSet); } catch (e) { /* private mode: it just won't be remembered */ }
-      $$('[data-theme-set]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    }; });
+    $('.switch').onclick = (e) => {
+      const t = theme() === 'light' ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+      e.currentTarget.setAttribute('aria-checked', String(t === 'light'));
+      try { localStorage.setItem('theme', t); } catch (err) { /* private mode: it just won't be remembered */ }
+    };
   }
 
   /* ---------- Top bar (home, project and about pages, no sidebar) ---------- */
@@ -261,9 +263,13 @@
         </dl>
       </header>
       <div class="view pgrid"${hook('data-add', `images:${i}`)}>${tiles}</div>
-      <a class="next" href="project.html?p=${encodeURIComponent(next.slug)}">
-        <span class="mono mute">Next project</span><strong>${esc(next.title)} →</strong>
-      </a>`;
+      <footer class="foot">
+        <nav class="foot-nav" aria-label="Projects">
+          <a href="index.html">Index <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 10l6 6M3 10h14a4 4 0 0 1 4 4v5"/></svg></a>
+          <a href="project.html?p=${encodeURIComponent(next.slug)}" aria-label="Next project: ${esc(next.title)}">Next <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 4 6 6-6 6M21 10H7a4 4 0 0 0-4 4v5"/></svg></a>
+        </nav>
+        <div class="foot-legal"><span>All rights reserved</span><span>Clio Azevedo</span><span>2026</span></div>
+      </footer>`;
     watchTiles($('#main'));
   }
 

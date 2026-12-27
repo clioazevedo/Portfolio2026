@@ -22,8 +22,8 @@
   --line: rgba(242, 240, 235, .14);
   --tile: #1a1a19;     /* empty image areas */
 
-  --gap: 6px;         /* space between images and columns */
-  --pad: 6px;          /* page padding */
+  --gap: 11px;         /* space between images and columns */
+  --pad: var(--gap);   /* page padding: same as the gap, on every page, so the top bar never moves */
   --radius: 10px;      /* rounded corners of images and tiles (0 = square) */
   --side: clamp(230px, 17vw, 270px);   /* width of the left info column */
 
@@ -31,6 +31,8 @@
   --f-mono: 'DM Mono', ui-monospace, 'SF Mono', Menlo, monospace;
   --f-cond: 'Pablo Grotesk', 'Sofia Sans Condensed', 'Helvetica Neue', Arial, sans-serif;
   --w-cond: 500;       /* weight used with --f-cond */
+
+  --fs-bar: clamp(24px, 2vw, 36px);   /* top bar and footer links */
 
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
@@ -47,7 +49,7 @@
 :root:not([data-theme="light"]) { color-scheme: dark; }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
 body {
   margin: 0;
   background: var(--bg);
@@ -111,7 +113,8 @@ ol, ul { list-style: none; }
 .top .nav { margin: 0; display: flex; gap: 20px; }
 .top .nav a { display: inline; color: var(--fg); }
 .top .nav a:hover { color: var(--mute); }
-.top .meta { grid-column: 4; justify-self: end; margin: 0; }
+.top .meta { grid-column: 4; justify-self: end; align-self: center; margin: 0; }
+.top .switch { --h: calc(var(--fs-bar) * 1.15); }   /* grows with the text, never taller than it */
 .masonry {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -120,7 +123,7 @@ ol, ul { list-style: none; }
 }
 .m-col { display: grid; gap: var(--gap); align-content: start; min-width: 0; }
 
-.top .meta { font-size: calc(18px * var(--k-meta, 1)); line-height: 1.4; }
+.top .brand, .top .nav a { font-size: var(--fs-bar); line-height: 1.2; letter-spacing: -.02em; }
 
 /* ------------------------------------------------------------------
    Column 1 — sidebar
@@ -152,18 +155,48 @@ ol, ul { list-style: none; }
   color: var(--mute);
 }
 
-.seg { display: flex; gap: 14px; }
-.seg button {
-  font-family: var(--f-cond);
-  font-size: 14px;
-  letter-spacing: 0;
-  text-transform: lowercase;
+/* theme switch: a pill with moon and sun, the knob sits under the active one */
+.switch {
+  --h: 32px;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  place-items: center;
+  justify-self: start;
+  width: calc(var(--h) * 1.85);
+  height: var(--h);
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--tile);
   color: var(--mute);
-  transition: color .25s var(--ease);
+  transition: border-color .25s var(--ease), background-color .3s var(--ease);
 }
-.seg button:hover,
-.seg button[aria-pressed="true"] { color: var(--fg); }
-.meta .seg button { font-size: inherit; }   /* dark / light follows the footer size */
+.switch::before {             /* knob */
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: calc(var(--h) - 8px);
+  height: calc(var(--h) - 8px);
+  border-radius: 50%;
+  background: var(--fg);
+  transition: transform .3s var(--ease), background-color .3s var(--ease);
+}
+.switch::after { content: ''; position: absolute; inset: -8px; }   /* larger area to tap */
+.switch svg {
+  position: relative;
+  width: calc(var(--h) * .5);
+  height: calc(var(--h) * .5);
+  fill: currentColor;
+  transition: color .3s var(--ease);
+}
+.switch svg:first-child { justify-self: start; margin-left: calc(var(--h) * .25 - 4px); }
+.switch svg:last-child { justify-self: end; margin-right: calc(var(--h) * .25 - 4px); }
+:root:not([data-theme="light"]) .switch svg:first-child,
+:root[data-theme="light"] .switch svg:last-child { color: var(--bg); }   /* on the knob */
+:root[data-theme="light"] .switch::before { transform: translateX(calc(var(--h) * .85)); }
+.switch:hover { border-color: var(--mute); }
 
 /* navigation — stacked, condensed */
 .nav { margin-top: auto; }
@@ -300,8 +333,8 @@ button.vimeo:focus-visible .vimeo-play { transform: scale(1.08); background: rgb
   gap: var(--gap);
   padding: 0 0 28px;
 }
-/* facts: one column wide, pulled in from the right edge */
-.p-head .facts { grid-column: 3 / span 2; grid-row: 1; justify-self: end; width: calc((100% - var(--gap)) / 2); margin-right: 15%; }
+/* facts: fill column 4, flush with the right edge of the images */
+.p-head .facts { grid-column: 4; grid-row: 1; }
 .p-head h1 {
   margin-top: 8px;
   font-family: var(--f-cond);
@@ -323,27 +356,31 @@ button.vimeo:focus-visible .vimeo-play { transform: scale(1.08); background: rgb
   border-bottom: 1px solid var(--line);
 }
 .facts div:first-child { padding-top: 0; }  /* no rule on top; first line level with the description */
+.facts div:last-child { border-bottom: 0; }  /* no rule under the block */
 .facts dd { color: var(--fg); }
 
-.next {
-  grid-column: 1 / -1;
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 24px;
-  margin-top: 40px;
-  padding: 18px 14px 40px 0;
-  border-top: 1px solid var(--line);
-}
-.next strong {
+/* footer: index / next, then a small legal line, on the page's 4 columns */
+.foot { grid-column: 1 / -1; margin-top: 8px; }
+.foot-nav, .foot-legal {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap);
   font-family: var(--f-cond);
   font-weight: var(--w-cond);
-  font-size: calc(18px * var(--k-next, 1));
-  line-height: 1.4;
-  letter-spacing: -.02em;
   text-transform: lowercase;
 }
-.next:hover strong { color: var(--mute); }
+.foot-nav {
+  padding: 14px 0 80px;
+  border-top: 1px solid var(--line);
+  font-size: calc(var(--fs-bar) * var(--k-next, 1));
+  line-height: 1.2;
+  letter-spacing: -.02em;
+}
+.foot-nav a { display: inline-flex; align-items: center; gap: .4em; justify-self: start; }
+.foot-nav a:hover { color: var(--mute); }
+.foot-nav svg { width: .95em; height: .95em; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.foot-legal { padding: 10px 0 6px; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.4; }
+.foot-legal span:nth-child(2) { grid-column: span 2; }
 
 /* project pages keep the original type mix: Instrument Sans for text,
    DM Mono for details (the rest of the site is all Pablo Grotesk) */
@@ -358,7 +395,7 @@ body[data-page="project"] { font-family: var(--f-sans); font-weight: 400; }
 /* no sidebar: the page uses the home's 4 columns, portrait in 1–2, text in 3–4 */
 [data-page="about"] .main { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 /* 3:4, but never taller than the screen under the top bar, so it fits when the page opens */
-.about-img { grid-column: span 2; aspect-ratio: 3 / 4; max-height: calc(100svh - 96px); align-self: start; position: sticky; top: var(--pad); }
+.about-img { grid-column: span 2; aspect-ratio: 3 / 4; max-height: calc(100svh - 83px - var(--fs-bar) * 1.2); align-self: start; position: sticky; top: var(--pad); }
 .about-text { grid-column: span 2; padding: 16px 14px 60px 8px; }
 .lead {
   margin-top: 8px;
@@ -428,7 +465,7 @@ a.c-row:hover span:nth-child(2) { color: var(--mute); }
   .grid .tile[style*="span 3"],
   .grid .tile[style*="span 2"] { grid-column: span 2 !important; }
   .p-head { grid-template-columns: 1fr; padding-bottom: 16px; }
-  .p-head .facts { grid-column: auto; grid-row: auto; justify-self: stretch; width: auto; margin-right: 0; }
+  .p-head .facts { grid-column: auto; grid-row: auto; }
   .p-head .desc, .p-head .facts { padding-top: 16px; }
   .about-img { grid-column: 1 / -1; position: relative; top: 0; aspect-ratio: 4 / 3; }
   .about-text { grid-column: 1 / -1; padding: 16px 8px 40px; }
@@ -441,7 +478,9 @@ a.c-row:hover span:nth-child(2) { color: var(--mute); }
   .grid .tile { grid-column: 1 / -1 !important; aspect-ratio: 4 / 3 !important; }
   .cap { opacity: 1; padding-top: 30px; }
   .masonry { grid-template-columns: 1fr; }
-  .top { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 20px; row-gap: 6px; }
+  .foot-nav, .foot-legal { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .foot-legal span:nth-child(2) { grid-column: auto; }
+  .top { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 16px; row-gap: 6px; }
   .top .meta { margin-left: auto; }
 }
 @media (hover: none) { .cap { opacity: 1; } }
