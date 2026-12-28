@@ -59,6 +59,7 @@ STATIC.forEach((rel) => copy(rel));
 /* ---------- assets ---------- */
 const renames = {};
 const missing = [];
+const covers = new Set(SITE.projects.map((p) => p.cover));
 let n = 0;
 for (const rel of [...used].sort()) {
   const src = path.join(ROOT, rel);
@@ -84,6 +85,19 @@ for (const rel of [...used].sort()) {
   fs.mkdirSync(path.dirname(dst), { recursive: true });
   fs.copyFileSync(cached, dst);
   if (outRel !== rel) renames[rel] = outRel;
+
+  // home covers also get an animated image, for phones that block videos (see playOnTouch in main.js)
+  if (covers.has(rel)) {
+    const anim = path.join(CACHE, key + '.webp');
+    if (!fs.existsSync(anim)) {
+      const tmp = anim + '.part.webp';
+      execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-i', cached,
+        '-an', '-vf', "fps=12,scale='min(720,iw)':-2:flags=lanczos",
+        '-c:v', 'libwebp_anim', '-quality', '55', '-loop', '0', tmp], { stdio: 'inherit' });
+      fs.renameSync(tmp, anim);
+    }
+    fs.copyFileSync(anim, path.join(OUT, rel.replace(VIDEO, '.webp')));
+  }
 }
 
 /* ---------- content.js (with .mov → .mp4 paths) ---------- */

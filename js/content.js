@@ -46,8 +46,9 @@ window.SITE = {
         "assets/project-01/img-c0fd2b93.jpg",
         "assets/project-01/img-6d1045ca.jpg",
         "assets/project-01/img-7d4e090d.jpg",
+        "assets/project-01/img-3bb9c38e.jpg",
         "assets/project-01/img-04550c8e.jpg",
-        "assets/project-01/img-3bb9c38e.jpg"
+        "assets/project-01/img-15f638f4.jpg"
       ],
       "layout": [
         [
@@ -93,6 +94,10 @@ window.SITE = {
         [
           2,
           2
+        ],
+        [
+          1,
+          1
         ],
         [
           1,

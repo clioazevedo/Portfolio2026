@@ -204,9 +204,10 @@
   let homeBound = false;
 
   /* With a mouse, a video cover plays only while the pointer (or keyboard focus)
-     is on it, then goes back to its first frame. Touch screens have no hover: there the
-     covers play on their own. */
-  const HOVER = window.matchMedia('(hover: hover)');
+     is on it, then goes back to its first frame. On phones and tablets the covers
+     play on their own (see playOnTouch). Some Android phones claim to have hover, so the
+     pointer type is checked too. */
+  const HOVER = window.matchMedia('(hover: hover) and (pointer: fine)');
   function playOnHover(grid) {
     const on = (e) => {
       const tile = HOVER.matches && e.target.closest('.tile');
@@ -224,6 +225,23 @@
     grid.addEventListener('focusout', off);
   }
 
+  /* Phones may block videos from starting by themselves (iPhone in Low Power Mode shows a
+     play button instead). When that happens the cover becomes an animated image, which is
+     never blocked: tools/publish.mjs makes one (.webp) next to each video cover. */
+  function playOnTouch(grid) {
+    if (HOVER.matches) return;
+    $$('.tile > video', grid).forEach((v) => {
+      v.muted = true;
+      v.play().catch((err) => {
+        if (err.name !== 'NotAllowedError' || !v.isConnected) return;
+        const img = new Image();
+        img.alt = v.getAttribute('aria-label') || '';
+        img.onload = () => { if (v.isConnected) v.replaceWith(img); }; // no such file (local editor): the video stays
+        img.src = v.getAttribute('src').replace(/\.\w+$/, '.webp');
+      });
+    });
+  }
+
   function home() {
     const cols = Array.from({ length: homeCols() }, () => ({ h: 0, html: '' }));
     P.forEach((p, i) => {
@@ -238,6 +256,7 @@
       </a>`;
     });
     $('#grid').innerHTML = cols.map((c) => `<div class="m-col">${c.html}</div>`).join('');
+    playOnTouch($('#grid'));
 
     if (!homeBound) { // redraw when the number of columns changes
       homeBound = true;
