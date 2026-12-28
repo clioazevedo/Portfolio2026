@@ -71,7 +71,7 @@ function save(site) {
   const a = site.about;
   a.portrait = toPath(a.portrait, 'about', 'portrait');
   // an emptied list line is a removed line
-  a.services = a.services.map((s) => s.trim()).filter(Boolean);
+  a.services = a.services.filter((r) => r.name.trim() || r.year.trim());
   a.clients = a.clients.map((s) => s.trim()).filter(Boolean);
   a.recognition = a.recognition.filter((r) => r.name.trim() || r.year.trim());
 

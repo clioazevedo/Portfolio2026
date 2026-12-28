@@ -417,9 +417,12 @@ body[data-page="project"] { font-family: var(--f-sans); font-weight: 400; }
 .details { margin-top: 56px; border-top: 1px solid var(--line); }
 .details .group { border-bottom: 1px solid var(--line); }
 .details .mono { font-size: calc(14px * var(--k-about-lists, 1)); }
-.details .g-title { padding: 11px 0; }
-.details .panel { padding: 4px 0 22px; display: grid; gap: 4px; color: var(--mute); }
-.details .panel li { display: flex; justify-content: space-between; gap: 16px; }
+/* section titles largest, then the names, then the years (small and grey) */
+.details .g-title { padding: 14px 0 10px; font-size: calc(clamp(22px, 1.8vw, 28px) * var(--k-about-lists, 1)); line-height: 1.2; letter-spacing: -.015em; }
+.details .panel { padding: 4px 0 24px; display: grid; gap: 6px; color: var(--mute); }
+.details .panel li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.details .panel .name, .details .panel a { color: var(--fg); font-size: calc(18px * var(--k-about-lists, 1)); line-height: 1.35; }
+.details .panel .year { flex: none; }
 
 /* ------------------------------------------------------------------
    Contact

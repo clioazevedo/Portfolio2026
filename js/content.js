@@ -457,11 +457,26 @@ window.SITE = {
     "lead": "I’m Clio, a Brazilian graphic designer based in São Paulo, with a background in advertising and art direction.",
     "body": "My relationship with design began somewhere between ’90s pop culture and my grandmother’s handwriting.\n\nGrowing up in Belém, I spent my childhood drawing, playing video games and watching TV, while quietly absorbing my parent's shared love of calligraphy and all things handmade.\n\nToday, I’m particularly fascinated by typography and visual identities, and their ability to give shape to things that once existed only in someone’s imagination.\n\nMy process usually starts with research, a handful of keywords and an initial concept. From there, I move back and forth between ideas and visual exploration, with an eye for subtle details and a touch of visual wit.\n\nAlong the way, I’ve had the opportunity to work with brands such as Lancôme, Shell, Kenvue, Listerine, Dove, Bosch, Banco do Brasil and Grupo Petrópolis.",
     "services": [
-      "WMccann - 2024 > Currently",
-      "Iris worldwide - 2024 - 2025",
-      "u-studio - 2024",
-      "Wunderman thompson - 2021 - 2024",
-      "café royal - 2020 - 2021"
+      {
+        "name": "W/Mccann",
+        "year": "2024 - Currently"
+      },
+      {
+        "name": "Iris worldwide",
+        "year": "2024 - 2025"
+      },
+      {
+        "name": "ustudio",
+        "year": "2024"
+      },
+      {
+        "name": "Wunderman thompson",
+        "year": "2021 - 2024"
+      },
+      {
+        "name": "café royal",
+        "year": "2020 - 2021"
+      }
     ],
     "clients": [
       "Listerine",
@@ -471,12 +486,8 @@ window.SITE = {
     ],
     "recognition": [
       {
-        "name": "Cannes future lions 2019 - shortlisted",
-        "year": "2025"
-      },
-      {
-        "name": "Award or feature name",
-        "year": "2024"
+        "name": "Cannes future lions - shortlist",
+        "year": "2019"
       }
     ]
   },

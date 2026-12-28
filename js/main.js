@@ -299,7 +299,8 @@
   /* ---------- About ---------- */
   function about() {
     const a = S.about, L = links();
-    const li = (key) => a[key].map((x, i) => `<li${ed(`about.${key}.${i}`)}>${esc(x)}</li>`).join('');
+    // name on the left, year on the right
+    const li = (key) => a[key].map((r, i) => `<li><span class="name"${ed(`about.${key}.${i}.name`)}>${esc(r.name)}</span><span class="year"${ed(`about.${key}.${i}.year`)}>${esc(r.year)}</span></li>`).join('');
     const portrait = a.portrait
       ? `<img src="${esc(a.portrait)}" alt="Clio Azevedo">`
       : `<div class="ph" style="--a:#E7DCC8;--b:#1b1814;--r:170deg" role="img" aria-label="Portrait placeholder"><span>Portrait</span></div>`;
@@ -312,9 +313,7 @@
         <p class="body"${ed('about.body')}${hook('data-multi', '')}>${esc(a.body)}</p>
         <div class="details">
           <div class="group"><p class="g-title mono">Experience</p><ul class="panel mono"${hook('data-list', 'services')}>${li('services')}</ul></div>
-          <div class="group"><p class="g-title mono">Recognition</p><ul class="panel mono"${hook('data-list', 'recognition')}>
-            ${a.recognition.map((r, i) => `<li><span${ed(`about.recognition.${i}.name`)}>${esc(r.name)}</span><span${ed(`about.recognition.${i}.year`)}>${esc(r.year)}</span></li>`).join('')}
-          </ul></div>
+          <div class="group"><p class="g-title mono">Recognition</p><ul class="panel mono"${hook('data-list', 'recognition')}>${li('recognition')}</ul></div>
           <div class="group"><p class="g-title mono">Contact</p><ul class="panel mono">
             <li><a href="mailto:${esc(L.email)}">${esc(L.email)}</a></li>
             <li><a href="${esc(L.linkedin)}" rel="noopener" target="_blank">LinkedIn ↗</a></li>

@@ -256,10 +256,10 @@
       const key = ul.dataset.list;
       const li = document.createElement('li');
       li.appendChild(button('+ linha', 'e-more', () => {
-        S.about[key].push(key === 'recognition' ? { name: '', year: '' } : '');
+        S.about[key].push({ name: '', year: '' });
         markDirty(); redraw();
         const added = $$(`[data-list="${key}"] [data-edit]`);
-        const first = added[added.length - (key === 'recognition' ? 2 : 1)];
+        const first = added[added.length - 2];
         if (first) first.focus();
       }));
       ul.appendChild(li);
